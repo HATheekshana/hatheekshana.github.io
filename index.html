@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ASM // Playground</title>
+<title>Code // Playground</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -50,8 +50,23 @@
     font-size:22px; font-weight:700; letter-spacing:0.5px; margin:0; color:#f2efe4;
   }
   h1 span{color:var(--amber);}
-  .tag{font-size:12px; color:var(--text-dim); letter-spacing:0.08em; text-transform:uppercase;}
-  .sub{font-size:12.5px; color:var(--text-dim); max-width:520px; line-height:1.5;}
+  .sub{font-size:12.5px; color:var(--text-dim); max-width:460px; line-height:1.5;}
+
+  .langbar{
+    display:flex; gap:6px; padding:14px clamp(16px,4vw,48px) 0;
+    border-bottom:1px solid var(--line);
+  }
+  .langtab{
+    font-family:'IBM Plex Mono', monospace;
+    background:transparent; border:1px solid transparent; border-bottom:none;
+    color:var(--text-dim); font-size:12.5px; letter-spacing:0.05em; text-transform:uppercase;
+    padding:9px 16px 12px; cursor:pointer; border-radius:3px 3px 0 0; position:relative; top:1px;
+  }
+  .langtab:hover{ color:var(--text); }
+  .langtab.active{
+    color:var(--amber); background:var(--panel); border-color:var(--line);
+    border-bottom:1px solid var(--panel);
+  }
 
   main{
     display:grid;
@@ -76,7 +91,6 @@
   }
   .card-head b{color:var(--text); font-weight:600; letter-spacing:0.06em;}
 
-  /* editor */
   .editor-wrap{ display:flex; }
   .gutter{
     width:40px; padding:14px 0; text-align:right; user-select:none;
@@ -111,7 +125,6 @@
   .spacer{flex:1;}
   .speed{display:flex; align-items:center; gap:8px; font-size:11px; color:var(--text-dim);}
 
-  /* console */
   #console{
     min-height:120px; max-height:220px; overflow:auto;
     padding:14px; font-size:13px; line-height:1.6; white-space:pre-wrap;
@@ -120,7 +133,6 @@
   #console .err{ color:var(--red); }
   #console .sys{ color:var(--text-dim); }
 
-  /* registers */
   .regs{ display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--line); }
   .reg{ background:var(--panel); padding:10px 14px; display:flex; justify-content:space-between; align-items:center; }
   .reg .name{ font-size:12px; color:var(--text-dim); letter-spacing:0.05em; }
@@ -142,25 +154,44 @@
   .status-line{ font-size:11px; color:var(--text-dim); padding:0 14px 12px; }
   .status-line b{ color:var(--amber); }
 
+  .remote-note{ padding:14px; font-size:12px; line-height:1.7; color:var(--text-dim); }
+  .remote-note b{ color:var(--text); }
+  .stdin-wrap{ padding:12px 14px; border-top:1px solid var(--line); }
+  .stdin-wrap label{ display:block; font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-dim); margin-bottom:6px; }
+  textarea#stdin{
+    width:100%; min-height:60px; background:var(--panel-2); color:var(--text);
+    border:1px solid var(--line); border-radius:2px; font-family:inherit; font-size:12.5px;
+    padding:8px; resize:vertical;
+  }
+  .runinfo-row{ display:flex; justify-content:space-between; padding:8px 14px; font-size:12px; border-bottom:1px solid var(--line); }
+  .runinfo-row span:first-child{ color:var(--text-dim); }
+  .runinfo-row span:last-child{ color:var(--amber); }
+
+  [data-hide-in]{}
   footer{ text-align:center; padding:20px; color:var(--text-dim); font-size:11px; letter-spacing:0.05em; }
-  footer a{ color:var(--amber-dim); text-decoration:none; }
 </style>
 </head>
-<body>
+<body data-lang="asm">
 <div class="scanlines"></div>
 
 <header>
   <div>
-    <div class="brand"><span class="dot"></span><h1>ASM <span>// playground</span></h1></div>
-    <div class="tag">a tiny assembly machine, running entirely in your browser</div>
+    <div class="brand"><span class="dot"></span><h1>Code <span>// playground</span></h1></div>
   </div>
-  <div class="sub">Registers, flags, a stack, and jumps. No install, no server — write instructions on the left, watch the machine execute them on the right.</div>
+  <div class="sub">A tiny assembly machine that runs entirely in your browser, plus real Python, C and Java execution via a free public runtime. No install, no server.</div>
 </header>
+
+<div class="langbar" id="langbar">
+  <button class="langtab active" data-lang="asm">Assembly</button>
+  <button class="langtab" data-lang="python">Python</button>
+  <button class="langtab" data-lang="c">C</button>
+  <button class="langtab" data-lang="java">Java</button>
+</div>
 
 <main>
   <div class="left-col">
     <div class="card">
-      <div class="card-head"><b>program.asm</b><span id="lineCount">1 line</span></div>
+      <div class="card-head"><b id="filenameLabel">program.asm</b><span id="lineCount">1 line</span></div>
       <div class="editor-wrap">
         <div class="gutter" id="gutter"><div class="g-row">1</div></div>
         <textarea id="code" spellcheck="false"></textarea>
@@ -171,10 +202,10 @@
           <option value="sum">Sum 1 to N</option>
           <option value="fib">Fibonacci</option>
           <option value="fact">Factorial (CALL/RET)</option>
-          <option value="fizz">FizzBuzz-ish</option>
+          <option value="fizz">Counting loop</option>
         </select>
         <div class="spacer"></div>
-        <div class="speed">
+        <div class="speed" id="speedWrap">
           <span>speed</span>
           <input type="range" id="speed" min="1" max="100" value="60">
         </div>
@@ -192,33 +223,59 @@
   </div>
 
   <div class="right-col">
-    <div class="card">
-      <div class="card-head"><b>registers</b></div>
-      <div class="regs" id="regs"></div>
-      <div class="flags" id="flags"></div>
+    <div id="asmPanel">
+      <div class="card">
+        <div class="card-head"><b>registers</b></div>
+        <div class="regs" id="regs"></div>
+        <div class="flags" id="flags"></div>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <div class="card-head"><b>stack</b><span id="spLabel">sp: 0</span></div>
+        <div class="stack-list" id="stack"><div class="empty-note">empty</div></div>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <div class="card-head"><b>reference</b></div>
+        <div style="padding:14px; font-size:12px; line-height:1.9; color:var(--text-dim);">
+          <b style="color:var(--text)">mov</b> dst, src &nbsp;
+          <b style="color:var(--text)">add/sub/mul/div</b> dst, src &nbsp;
+          <b style="color:var(--text)">inc/dec</b> dst<br>
+          <b style="color:var(--text)">and/or/xor/not/shl/shr</b><br>
+          <b style="color:var(--text)">cmp</b> a, b &nbsp;
+          <b style="color:var(--text)">jmp/je/jne/jg/jge/jl/jle</b> label<br>
+          <b style="color:var(--text)">push/pop</b> reg &nbsp;
+          <b style="color:var(--text)">call/ret</b><br>
+          <b style="color:var(--text)">print</b> reg &nbsp;
+          <b style="color:var(--text)">printc</b> reg &nbsp;
+          <b style="color:var(--text)">halt</b><br>
+          registers: <b style="color:var(--text)">eax ebx ecx edx esi edi</b><br>
+          labels end with <b style="color:var(--text)">:</b>, comments start with <b style="color:var(--text)">;</b>
+        </div>
+      </div>
     </div>
 
-    <div class="card" style="margin-top:16px;">
-      <div class="card-head"><b>stack</b><span id="spLabel">sp: 0</span></div>
-      <div class="stack-list" id="stack"><div class="empty-note">empty</div></div>
-    </div>
+    <div id="remotePanel" style="display:none;">
+      <div class="card">
+        <div class="card-head"><b>run info</b></div>
+        <div class="runinfo-row"><span>runtime</span><span id="riRuntime">—</span></div>
+        <div class="runinfo-row"><span>status</span><span id="riStatus">idle</span></div>
+        <div class="runinfo-row" style="border-bottom:none;"><span>exit code</span><span id="riExit">—</span></div>
+      </div>
 
-    <div class="card" style="margin-top:16px;">
-      <div class="card-head"><b>reference</b></div>
-      <div style="padding:14px; font-size:12px; line-height:1.9; color:var(--text-dim);">
-        <b style="color:var(--text)">mov</b> dst, src &nbsp;
-        <b style="color:var(--text)">add/sub/mul/div</b> dst, src &nbsp;
-        <b style="color:var(--text)">inc/dec</b> dst<br>
-        <b style="color:var(--text)">and/or/xor/not/shl/shr</b><br>
-        <b style="color:var(--text)">cmp</b> a, b &nbsp;
-        <b style="color:var(--text)">jmp/je/jne/jg/jge/jl/jle</b> label<br>
-        <b style="color:var(--text)">push/pop</b> reg &nbsp;
-        <b style="color:var(--text)">call/ret</b><br>
-        <b style="color:var(--text)">print</b> reg &nbsp;
-        <b style="color:var(--text)">printc</b> reg &nbsp;
-        <b style="color:var(--text)">halt</b><br>
-        registers: <b style="color:var(--text)">eax ebx ecx edx esi edi</b><br>
-        labels end with <b style="color:var(--text)">:</b>, comments start with <b style="color:var(--text)">;</b>
+      <div class="card" style="margin-top:16px;">
+        <div class="card-head"><b>stdin</b></div>
+        <div class="stdin-wrap">
+          <label>passed to the program (optional)</label>
+          <textarea id="stdin" placeholder="input for e.g. input() / scanf / Scanner…"></textarea>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <div class="card-head"><b>how this works</b></div>
+        <div class="remote-note">
+          GitHub Pages only serves static files — it can't run a compiler. So Python, C and Java here are sent to <b>Piston</b>, a free public code-execution API, which compiles/runs the code and sends back stdout, stderr and the exit code. It's rate-limited and best-effort — for anything serious, run it locally instead.
+        </div>
       </div>
     </div>
   </div>
@@ -238,8 +295,19 @@ const statusEl = document.getElementById('status');
 const pcLabel = document.getElementById('pcLabel');
 const spLabel = document.getElementById('spLabel');
 const lineCount = document.getElementById('lineCount');
+const filenameLabel = document.getElementById('filenameLabel');
+const asmPanel = document.getElementById('asmPanel');
+const remotePanel = document.getElementById('remotePanel');
+const speedWrap = document.getElementById('speedWrap');
+const stepBtn = document.getElementById('stepBtn');
+const runBtn = document.getElementById('runBtn');
+const resetBtn = document.getElementById('resetBtn');
+const examplesSel = document.getElementById('examples');
+const riRuntime = document.getElementById('riRuntime');
+const riStatus = document.getElementById('riStatus');
+const riExit = document.getElementById('riExit');
 
-const EXAMPLES = {
+const ASM_EXAMPLES = {
 sum:
 `; sum numbers 1..6
 mov eax, 0      ; accumulator
@@ -295,8 +363,7 @@ fact_ret:
   mov eax, ecx
   ret`,
 fizz:
-`; print 1..15, with markers every 3rd/5th via flags only
-mov ecx, 1
+`mov ecx, 1
 fz_loop:
   cmp ecx, 16
   je fz_done
@@ -307,23 +374,55 @@ fz_done:
   halt`
 };
 
+const REMOTE = {
+  python: {
+    filename: 'main.py',
+    piston: 'python',
+    starter:
+`def greet(name):
+    return f"Hello, {name}!"
+
+print(greet("world"))
+for i in range(5):
+    print(i, i * i)`
+  },
+  c: {
+    filename: 'main.c',
+    piston: 'c',
+    starter:
+`#include <stdio.h>
+
+int main(void) {
+    for (int i = 0; i < 5; i++) {
+        printf("%d squared is %d\\n", i, i * i);
+    }
+    return 0;
+}`
+  },
+  java: {
+    filename: 'Main.java',
+    piston: 'java',
+    starter:
+`public class Main {
+    public static void main(String[] args) {
+        for (int i = 0; i < 5; i++) {
+            System.out.println(i + " squared is " + (i * i));
+        }
+    }
+}`
+  }
+};
+
+let currentLang = 'asm';
+const buffers = { asm: ASM_EXAMPLES.sum, python: REMOTE.python.starter, c: REMOTE.c.starter, java: REMOTE.java.starter };
+const outputsHTML = { asm: '', python: '', c: '', java: '' };
+
 let state = null;
 
 function freshState(){
   const regs = {};
   REG_NAMES.forEach(r => regs[r] = 0);
-  return {
-    regs,
-    flags: {ZF:false, SF:false},
-    stack: [],
-    callStack: [],
-    pc: 0,
-    running: false,
-    halted: false,
-    program: null,
-    labels: null,
-    steps: 0
-  };
+  return { regs, flags:{ZF:false, SF:false}, stack:[], pc:0, halted:false, program:null, labels:null, steps:0 };
 }
 
 function log(msg, cls){
@@ -333,8 +432,8 @@ function log(msg, cls){
   consoleEl.appendChild(span);
   consoleEl.scrollTop = consoleEl.scrollHeight;
 }
-function clearConsole(){
-  consoleEl.innerHTML = '<span class="sys">// program output appears here</span>';
+function clearConsole(placeholder){
+  consoleEl.innerHTML = placeholder ? `<span class="sys">${placeholder}</span>` : '';
 }
 
 function updateGutter(){
@@ -342,7 +441,7 @@ function updateGutter(){
   lineCount.textContent = lines.length + (lines.length===1?' line':' lines');
   gutterEl.innerHTML = lines.map((_,i)=>`<div class="g-row" data-l="${i+1}">${i+1}</div>`).join('');
 }
-codeEl.addEventListener('input', updateGutter);
+codeEl.addEventListener('input', ()=>{ updateGutter(); buffers[currentLang] = codeEl.value; });
 codeEl.addEventListener('scroll', ()=>{ gutterEl.scrollTop = codeEl.scrollTop; });
 
 function highlightLine(lineNo){
@@ -378,24 +477,16 @@ function assemble(src){
   const rawLines = src.split('\n');
   const program = [];
   const labels = {};
-  const lineMap = []; // instruction index -> source line number (1-based)
-
   rawLines.forEach((raw, idx) => {
     let line = raw.split(';')[0].trim();
     if(!line) return;
-    if(line.endsWith(':')){
-      const label = line.slice(0,-1).trim();
-      labels[label] = program.length;
-      return;
-    }
+    if(line.endsWith(':')){ labels[line.slice(0,-1).trim()] = program.length; return; }
     const spaceIdx = line.indexOf(' ');
     let op, rest;
-    if(spaceIdx === -1){ op = line; rest = ''; }
-    else { op = line.slice(0, spaceIdx); rest = line.slice(spaceIdx+1); }
+    if(spaceIdx === -1){ op = line; rest = ''; } else { op = line.slice(0, spaceIdx); rest = line.slice(spaceIdx+1); }
     op = op.toLowerCase();
     const args = rest.split(',').map(a=>a.trim()).filter(a=>a.length);
     program.push({op, args, line: idx+1});
-    lineMap.push(idx+1);
   });
   return {program, labels};
 }
@@ -417,11 +508,7 @@ function execOne(){
   if(!instr){ state.halted = true; return; }
   const {op, args, line} = instr;
   let jumped = false;
-
-  const setFlagsFromDiff = (diff) => {
-    state.flags.ZF = diff === 0;
-    state.flags.SF = diff < 0;
-  };
+  const setFlagsFromDiff = (diff) => { state.flags.ZF = diff === 0; state.flags.SF = diff < 0; };
 
   switch(op){
     case 'mov': setReg(args[0], resolveVal(args[1])); break;
@@ -444,36 +531,16 @@ function execOne(){
     case 'shr': setReg(args[0], resolveVal(args[0]) >> resolveVal(args[1])); break;
     case 'cmp': setFlagsFromDiff(resolveVal(args[0]) - resolveVal(args[1])); break;
     case 'jmp': state.pc = state.labels[args[0]]; jumped = true; break;
-    case 'je': case 'jz':
-      if(state.flags.ZF){ state.pc = state.labels[args[0]]; jumped = true; } break;
-    case 'jne': case 'jnz':
-      if(!state.flags.ZF){ state.pc = state.labels[args[0]]; jumped = true; } break;
-    case 'jg':
-      if(!state.flags.ZF && !state.flags.SF){ state.pc = state.labels[args[0]]; jumped = true; } break;
-    case 'jge':
-      if(!state.flags.SF){ state.pc = state.labels[args[0]]; jumped = true; } break;
-    case 'jl':
-      if(state.flags.SF){ state.pc = state.labels[args[0]]; jumped = true; } break;
-    case 'jle':
-      if(state.flags.SF || state.flags.ZF){ state.pc = state.labels[args[0]]; jumped = true; } break;
+    case 'je': case 'jz': if(state.flags.ZF){ state.pc = state.labels[args[0]]; jumped = true; } break;
+    case 'jne': case 'jnz': if(!state.flags.ZF){ state.pc = state.labels[args[0]]; jumped = true; } break;
+    case 'jg': if(!state.flags.ZF && !state.flags.SF){ state.pc = state.labels[args[0]]; jumped = true; } break;
+    case 'jge': if(!state.flags.SF){ state.pc = state.labels[args[0]]; jumped = true; } break;
+    case 'jl': if(state.flags.SF){ state.pc = state.labels[args[0]]; jumped = true; } break;
+    case 'jle': if(state.flags.SF || state.flags.ZF){ state.pc = state.labels[args[0]]; jumped = true; } break;
     case 'push': state.stack.push(resolveVal(args[0])); break;
-    case 'pop': {
-      if(state.stack.length===0) throw new Error('stack underflow');
-      setReg(args[0], state.stack.pop());
-      break;
-    }
-    case 'call': {
-      state.stack.push(state.pc + 1);
-      state.pc = state.labels[args[0]];
-      jumped = true;
-      break;
-    }
-    case 'ret': {
-      if(state.stack.length===0) throw new Error('stack underflow (ret with empty stack)');
-      state.pc = state.stack.pop();
-      jumped = true;
-      break;
-    }
+    case 'pop': { if(state.stack.length===0) throw new Error('stack underflow'); setReg(args[0], state.stack.pop()); break; }
+    case 'call': { state.stack.push(state.pc + 1); state.pc = state.labels[args[0]]; jumped = true; break; }
+    case 'ret': { if(state.stack.length===0) throw new Error('stack underflow (ret with empty stack)'); state.pc = state.stack.pop(); jumped = true; break; }
     case 'print': log(String(resolveVal(args[0])), 'ok'); break;
     case 'printc': log(String.fromCharCode(resolveVal(args[0])), 'ok'); break;
     case 'nop': break;
@@ -482,61 +549,49 @@ function execOne(){
   }
   if(!jumped) state.pc += 1;
   state.steps++;
-  if(state.steps > 200000){
-    throw new Error('step limit exceeded (possible infinite loop) — halted');
-  }
+  if(state.steps > 200000) throw new Error('step limit exceeded (possible infinite loop) — halted');
 }
 
 function assembleCurrent(){
   const {program, labels} = assemble(codeEl.value);
-  // validate jump/call targets up front
+  const jumps = ['jmp','je','jz','jne','jnz','jg','jge','jl','jle','call'];
   program.forEach(instr=>{
-    const jumps = ['jmp','je','jz','jne','jnz','jg','jge','jl','jle','call'];
-    if(jumps.includes(instr.op)){
-      if(!(instr.args[0] in labels)){
-        throw new Error(`unknown label "${instr.args[0]}" (line ${instr.line})`);
-      }
+    if(jumps.includes(instr.op) && !(instr.args[0] in labels)){
+      throw new Error(`unknown label "${instr.args[0]}" (line ${instr.line})`);
     }
   });
   return {program, labels};
 }
 
-function resetMachine(keepCode){
+function resetMachine(){
   try{
     const {program, labels} = assembleCurrent();
     state = freshState();
-    state.program = program;
-    state.labels = labels;
-    clearConsole();
+    state.program = program; state.labels = labels;
+    clearConsole('// program output appears here');
     statusEl.innerHTML = `Assembled <b>${program.length}</b> instruction${program.length===1?'':'s'}. Ready to run.`;
     highlightLine(program.length ? program[0].line : null);
     renderRegs();
   } catch(e){
-    state = freshState();
-    state.halted = true;
+    state = freshState(); state.halted = true;
     statusEl.innerHTML = `<span style="color:var(--red)">Assembly error: ${e.message}</span>`;
-    renderRegs();
-    highlightLine(null);
+    renderRegs(); highlightLine(null);
   }
 }
 
 function stepMachine(){
   if(!state || !state.program){ resetMachine(); if(!state.program) return; }
   if(state.halted){ statusEl.innerHTML = 'Program halted. Press Reset to run again.'; return; }
-  try{
-    execOne();
-  } catch(e){
+  try{ execOne(); }
+  catch(e){
     state.halted = true;
     log('error: ' + e.message, 'err');
     statusEl.innerHTML = `<span style="color:var(--red)">Runtime error: ${e.message}</span>`;
-    renderRegs();
-    return;
+    renderRegs(); return;
   }
   renderRegs();
-  if(state.halted){
-    statusEl.innerHTML = 'Program halted.';
-    highlightLine(null);
-  } else {
+  if(state.halted){ statusEl.innerHTML = 'Program halted.'; highlightLine(null); }
+  else {
     const instr = state.program[state.pc];
     highlightLine(instr ? instr.line : null);
     statusEl.innerHTML = `Executing line <b>${instr ? instr.line : '—'}</b> · step ${state.steps}`;
@@ -544,11 +599,8 @@ function stepMachine(){
 }
 
 let runTimer = null;
-function stopRun(){
-  if(runTimer){ clearInterval(runTimer); runTimer = null; }
-  runBtn.textContent = 'Run';
-}
-function runMachine(){
+function stopRun(){ if(runTimer){ clearInterval(runTimer); runTimer = null; } runBtn.textContent = 'Run'; }
+function runAsm(){
   if(runTimer){ stopRun(); return; }
   if(!state || !state.program || state.halted) resetMachine();
   if(!state.program || state.halted) return;
@@ -561,22 +613,107 @@ function runMachine(){
   }, delay);
 }
 
-const runBtn = document.getElementById('runBtn');
-document.getElementById('stepBtn').addEventListener('click', ()=>{ stopRun(); stepMachine(); });
-runBtn.addEventListener('click', runMachine);
-document.getElementById('resetBtn').addEventListener('click', ()=>{ stopRun(); resetMachine(); });
-document.getElementById('examples').addEventListener('change', (e)=>{
-  const key = e.target.value;
-  if(key && EXAMPLES[key]){
-    codeEl.value = EXAMPLES[key];
-    updateGutter();
-    stopRun();
+// ---- remote languages (Python / C / Java via Piston) ----
+async function runRemote(){
+  const cfg = REMOTE[currentLang];
+  const code = codeEl.value;
+  buffers[currentLang] = code;
+  riStatus.textContent = 'compiling & running…';
+  riExit.textContent = '—';
+  riRuntime.textContent = cfg.piston;
+  clearConsole('// waiting on a response from the execution service…');
+  runBtn.disabled = true;
+
+  try{
+    const res = await fetch('https://emkc.org/api/v2/piston/execute', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        language: cfg.piston,
+        version: '*',
+        files: [{ name: cfg.filename, content: code }],
+        stdin: document.getElementById('stdin').value
+      })
+    });
+    if(!res.ok) throw new Error('execution service returned HTTP ' + res.status);
+    const data = await res.json();
+
+    let out = '';
+    if(data.compile && (data.compile.stdout || data.compile.stderr)){
+      out += (data.compile.stderr || '') + (data.compile.stdout || '');
+    }
+    if(data.run){
+      out += (data.run.stdout || '');
+      if(data.run.stderr) out += (out ? '\n' : '') + data.run.stderr;
+      riExit.textContent = data.run.code;
+    }
+    riRuntime.textContent = cfg.piston + (data.version ? ' ' + data.version : '');
+    riStatus.textContent = (data.run && data.run.code === 0) ? 'done' : 'finished with errors';
+    consoleEl.textContent = out || '(no output)';
+  } catch(e){
+    riStatus.textContent = 'failed';
+    consoleEl.textContent = 'Error: ' + e.message +
+      '\n\nThis calls a free public execution API (Piston) since GitHub Pages can\'t run a compiler itself. ' +
+      'It may be temporarily rate-limited or unreachable — try again in a moment.';
+  } finally {
+    runBtn.disabled = false;
+  }
+}
+
+function switchLang(lang){
+  buffers[currentLang] = codeEl.value;
+  outputsHTML[currentLang] = consoleEl.innerHTML;
+  stopRun();
+  currentLang = lang;
+  document.body.setAttribute('data-lang', lang);
+
+  document.querySelectorAll('.langtab').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+
+  const isAsm = lang === 'asm';
+  asmPanel.style.display = isAsm ? '' : 'none';
+  remotePanel.style.display = isAsm ? 'none' : '';
+  speedWrap.style.display = isAsm ? '' : 'none';
+  stepBtn.style.display = isAsm ? '' : 'none';
+  examplesSel.style.display = isAsm ? '' : 'none';
+  pcLabel.style.display = isAsm ? '' : 'none';
+  resetBtn.textContent = isAsm ? 'Reset' : 'Reset code';
+
+  filenameLabel.textContent = isAsm ? 'program.asm' : REMOTE[lang].filename;
+  codeEl.value = buffers[lang];
+  updateGutter();
+
+  if(isAsm){
     resetMachine();
+  } else {
+    consoleEl.innerHTML = outputsHTML[lang] || '<span class="sys">// program output appears here</span>';
+    riStatus.textContent = 'idle'; riExit.textContent = '—'; riRuntime.textContent = REMOTE[lang].piston;
+    statusEl.textContent = 'Ready. Press Run to compile & execute via the Piston API.';
+    highlightLine(null);
+  }
+}
+
+document.getElementById('langbar').addEventListener('click', (e)=>{
+  const btn = e.target.closest('.langtab');
+  if(btn) switchLang(btn.dataset.lang);
+});
+
+stepBtn.addEventListener('click', ()=>{ stopRun(); stepMachine(); });
+runBtn.addEventListener('click', ()=>{ currentLang === 'asm' ? runAsm() : runRemote(); });
+resetBtn.addEventListener('click', ()=>{
+  stopRun();
+  if(currentLang === 'asm'){ resetMachine(); }
+  else { codeEl.value = REMOTE[currentLang].starter; buffers[currentLang] = codeEl.value; updateGutter(); clearConsole('// program output appears here'); riStatus.textContent='idle'; riExit.textContent='—'; }
+});
+examplesSel.addEventListener('change', (e)=>{
+  const key = e.target.value;
+  if(key && ASM_EXAMPLES[key]){
+    codeEl.value = ASM_EXAMPLES[key]; buffers.asm = codeEl.value;
+    updateGutter(); stopRun(); resetMachine();
   }
 });
 
 // init
-codeEl.value = EXAMPLES.sum;
+codeEl.value = buffers.asm;
 updateGutter();
 resetMachine();
 </script>
