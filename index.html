@@ -154,18 +154,8 @@
   .status-line{ font-size:11px; color:var(--text-dim); padding:0 14px 12px; }
   .status-line b{ color:var(--amber); }
 
-  .remote-note{ padding:14px; font-size:12px; line-height:1.7; color:var(--text-dim); }
-  .remote-note b{ color:var(--text); }
-  .stdin-wrap{ padding:12px 14px; border-top:1px solid var(--line); }
-  .stdin-wrap label{ display:block; font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-dim); margin-bottom:6px; }
-  textarea#stdin{
-    width:100%; min-height:60px; background:var(--panel-2); color:var(--text);
-    border:1px solid var(--line); border-radius:2px; font-family:inherit; font-size:12.5px;
-    padding:8px; resize:vertical;
-  }
-  .runinfo-row{ display:flex; justify-content:space-between; padding:8px 14px; font-size:12px; border-bottom:1px solid var(--line); }
-  .runinfo-row span:first-child{ color:var(--text-dim); }
-  .runinfo-row span:last-child{ color:var(--amber); }
+  .note-block{ padding:14px; font-size:12px; line-height:1.7; color:var(--text-dim); }
+  .note-block b{ color:var(--text); }
 
   [data-hide-in]{}
   footer{ text-align:center; padding:20px; color:var(--text-dim); font-size:11px; letter-spacing:0.05em; }
@@ -178,14 +168,11 @@
   <div>
     <div class="brand"><span class="dot"></span><h1>Code <span>// playground</span></h1></div>
   </div>
-  <div class="sub">A tiny assembly machine that runs entirely in your browser, plus real Python, C, Java and RE execution via a free public runtime. No install, no server.</div>
+  <div class="sub">Two tiny language runtimes — an Assembly machine and a custom "RE" language — both interpreted entirely in your browser. No install, no server, no external API calls.</div>
 </header>
 
 <div class="langbar" id="langbar">
   <button class="langtab active" data-lang="asm">Assembly</button>
-  <button class="langtab" data-lang="python">Python</button>
-  <button class="langtab" data-lang="c">C</button>
-  <button class="langtab" data-lang="java">Java</button>
   <button class="langtab" data-lang="re">RE</button>
 </div>
 
@@ -238,20 +225,20 @@
 
       <div class="card" style="margin-top:16px;">
         <div class="card-head"><b>reference</b></div>
-        <div style="padding:14px; font-size:12px; line-height:1.9; color:var(--text-dim);">
-          <b style="color:var(--text)">mov</b> dst, src &nbsp;
-          <b style="color:var(--text)">add/sub/mul/div</b> dst, src &nbsp;
-          <b style="color:var(--text)">inc/dec</b> dst<br>
-          <b style="color:var(--text)">and/or/xor/not/shl/shr</b><br>
-          <b style="color:var(--text)">cmp</b> a, b &nbsp;
-          <b style="color:var(--text)">jmp/je/jne/jg/jge/jl/jle</b> label<br>
-          <b style="color:var(--text)">push/pop</b> reg &nbsp;
-          <b style="color:var(--text)">call/ret</b><br>
-          <b style="color:var(--text)">print</b> reg &nbsp;
-          <b style="color:var(--text)">printc</b> reg &nbsp;
-          <b style="color:var(--text)">halt</b><br>
-          registers: <b style="color:var(--text)">eax ebx ecx edx esi edi</b><br>
-          labels end with <b style="color:var(--text)">:</b>, comments start with <b style="color:var(--text)">;</b>
+        <div class="note-block">
+          <b>mov</b> dst, src &nbsp;
+          <b>add/sub/mul/div</b> dst, src &nbsp;
+          <b>inc/dec</b> dst<br>
+          <b>and/or/xor/not/shl/shr</b><br>
+          <b>cmp</b> a, b &nbsp;
+          <b>jmp/je/jne/jg/jge/jl/jle</b> label<br>
+          <b>push/pop</b> reg &nbsp;
+          <b>call/ret</b><br>
+          <b>print</b> reg &nbsp;
+          <b>printc</b> reg &nbsp;
+          <b>halt</b><br>
+          registers: <b>eax ebx ecx edx esi edi</b><br>
+          labels end with <b>:</b>, comments start with <b>;</b>
         </div>
       </div>
     </div>
@@ -259,36 +246,19 @@
     <div id="rePanel" style="display:none;">
       <div class="card">
         <div class="card-head"><b>RE reference</b></div>
-        <div style="padding:14px; font-size:12px; line-height:1.9; color:var(--text-dim);">
-          <b style="color:var(--text)">Main:</b> program entry block<br>
-          <b style="color:var(--text)">x = expr;</b> assignment<br>
-          <b style="color:var(--text)">Print expr;</b> print a value<br>
-          expressions support <b style="color:var(--text)">+</b> and <b style="color:var(--text)">-</b><br>
-          statements end with <b style="color:var(--text)">;</b>
-        </div>
-      </div>
-    </div>
-
-    <div id="remotePanel" style="display:none;">
-      <div class="card">
-        <div class="card-head"><b>run info</b></div>
-        <div class="runinfo-row"><span>runtime</span><span id="riRuntime">—</span></div>
-        <div class="runinfo-row"><span>status</span><span id="riStatus">idle</span></div>
-        <div class="runinfo-row" style="border-bottom:none;"><span>exit code</span><span id="riExit">—</span></div>
-      </div>
-
-      <div class="card" style="margin-top:16px;">
-        <div class="card-head"><b>stdin</b></div>
-        <div class="stdin-wrap">
-          <label>passed to the program (optional)</label>
-          <textarea id="stdin" placeholder="input for e.g. input() / scanf / Scanner…"></textarea>
+        <div class="note-block">
+          <b>Main:</b> program entry block<br>
+          <b>x = expr;</b> assignment<br>
+          <b>Print expr;</b> print a value<br>
+          expressions support <b>+</b> and <b>-</b><br>
+          statements end with <b>;</b>
         </div>
       </div>
 
       <div class="card" style="margin-top:16px;">
         <div class="card-head"><b>how this works</b></div>
-        <div class="remote-note" id="remoteNote">
-          GitHub Pages only serves static files — it can't run a compiler. So Python, C and Java here are sent to <b>Piston</b>, a free public code-execution API, which compiles/runs the code and sends back stdout, stderr and the exit code. It's rate-limited and best-effort — for anything serious, run it locally instead.
+        <div class="note-block">
+          RE is a small custom language. Its lexer, parser and tree-walking interpreter are implemented directly in JavaScript (a line-for-line port of the original Python lexer/parser/interpreter) and run entirely client-side — no network calls, nothing to be rate-limited or go down.
         </div>
       </div>
     </div>
@@ -312,16 +282,11 @@ const lineCount = document.getElementById('lineCount');
 const filenameLabel = document.getElementById('filenameLabel');
 const asmPanel = document.getElementById('asmPanel');
 const rePanel = document.getElementById('rePanel');
-const remotePanel = document.getElementById('remotePanel');
-const remoteNote = document.getElementById('remoteNote');
 const speedWrap = document.getElementById('speedWrap');
 const stepBtn = document.getElementById('stepBtn');
 const runBtn = document.getElementById('runBtn');
 const resetBtn = document.getElementById('resetBtn');
 const examplesSel = document.getElementById('examples');
-const riRuntime = document.getElementById('riRuntime');
-const riStatus = document.getElementById('riStatus');
-const riExit = document.getElementById('riExit');
 
 const ASM_EXAMPLES = {
 sum:
@@ -390,48 +355,7 @@ fz_done:
   halt`
 };
 
-const REMOTE = {
-  python: {
-    filename: 'main.py',
-    piston: 'python',
-    starter:
-`def greet(name):
-    return f"Hello, {name}!"
-
-print(greet("world"))
-for i in range(5):
-    print(i, i * i)`
-  },
-  c: {
-    filename: 'main.c',
-    piston: 'c',
-    starter:
-`#include <stdio.h>
-
-int main(void) {
-    for (int i = 0; i < 5; i++) {
-        printf("%d squared is %d\\n", i, i * i);
-    }
-    return 0;
-}`
-  },
-  java: {
-    filename: 'Main.java',
-    piston: 'java',
-    starter:
-`public class Main {
-    public static void main(String[] args) {
-        for (int i = 0; i < 5; i++) {
-            System.out.println(i + " squared is " + (i * i));
-        }
-    }
-}`
-  },
-  re: {
-    filename: 'program.re',
-    piston: 'python',
-    displayName: 'RE',
-    starter:
+const RE_STARTER =
 `Main:
 
 x = 5 + 2;
@@ -440,560 +364,16 @@ Print x;
 
 y = x - 3;
 
-Print y;`
-  }
-};
-
-// --- RE language runtime (lexer/parser/interpreter, embedded so Piston can run RE code) ---
-const RE_RUNTIME_FILES = {
-  'lexer.py':
-`# lexer.py
-
-from enum import Enum
-
-
-class TokenType(Enum):
-    NUMBER = "NUMBER"
-    STRING = "STRING"
-    IDENTIFIER = "IDENTIFIER"
-
-    MAIN = "MAIN"
-    PRINT = "PRINT"
-    RETURN = "RETURN"
-    IF = "IF"
-    ELSE = "ELSE"
-    FOR = "FOR"
-
-    PLUS = "PLUS"
-    MINUS = "MINUS"
-    MULTIPLY = "MULTIPLY"
-    DIVIDE = "DIVIDE"
-
-    EQUAL = "EQUAL"
-    GREATER = "GREATER"
-    LESS = "LESS"
-
-    COLON = "COLON"
-    COMMA = "COMMA"
-    SEMICOLON = "SEMICOLON"
-
-    LPAREN = "LPAREN"
-    RPAREN = "RPAREN"
-
-    EOF = "EOF"
-
-
-class Token:
-    def __init__(self, type, value=None):
-        self.type = type
-        self.value = value
-
-    def __repr__(self):
-        return f"{self.type.name}({self.value})"
-
-
-KEYWORDS = {
-    "Main": TokenType.MAIN,
-    "Print": TokenType.PRINT,
-    "Return": TokenType.RETURN,
-    "If": TokenType.IF,
-    "Else": TokenType.ELSE,
-    "For": TokenType.FOR,
-}
-
-
-class Lexer:
-
-    def __init__(self, text):
-        self.text = text
-        self.position = 0
-
-
-    def tokenize(self):
-
-        tokens = []
-
-        while self.position < len(self.text):
-
-            char = self.text[self.position]
-
-
-            # Ignore spaces
-            if char.isspace():
-                self.position += 1
-                continue
-
-
-            # Numbers
-            if char.isdigit():
-
-                number = ""
-
-                while (
-                    self.position < len(self.text)
-                    and self.text[self.position].isdigit()
-                ):
-                    number += self.text[self.position]
-                    self.position += 1
-
-                tokens.append(
-                    Token(TokenType.NUMBER, int(number))
-                )
-
-                continue
-
-
-            # Strings
-            if char == '"':
-
-                self.position += 1
-                string = ""
-
-                while self.text[self.position] != '"':
-                    string += self.text[self.position]
-                    self.position += 1
-
-                self.position += 1
-
-                tokens.append(
-                    Token(TokenType.STRING, string)
-                )
-
-                continue
-
-
-            # Identifier / Keyword
-            if char.isalpha():
-
-                word = ""
-
-                while (
-                    self.position < len(self.text)
-                    and self.text[self.position].isalnum()
-                ):
-                    word += self.text[self.position]
-                    self.position += 1
-
-
-                if word in KEYWORDS:
-                    tokens.append(
-                        Token(KEYWORDS[word])
-                    )
-                else:
-                    tokens.append(
-                        Token(TokenType.IDENTIFIER, word)
-                    )
-
-                continue
-
-
-            # Symbols
-
-            symbols = {
-                "=": TokenType.EQUAL,
-                "+": TokenType.PLUS,
-                "-": TokenType.MINUS,
-                "*": TokenType.MULTIPLY,
-                "/": TokenType.DIVIDE,
-                ">": TokenType.GREATER,
-                "<": TokenType.LESS,
-                ":": TokenType.COLON,
-                ",": TokenType.COMMA,
-                ";": TokenType.SEMICOLON,
-                "(": TokenType.LPAREN,
-                ")": TokenType.RPAREN,
-            }
-
-
-            if char in symbols:
-
-                tokens.append(
-                    Token(symbols[char])
-                )
-
-                self.position += 1
-                continue
-
-
-            # Unknown character
-            raise Exception(
-                f"Unknown character: {char}"
-            )
-
-
-        tokens.append(Token(TokenType.EOF))
-
-        return tokens
-`,
-  'parser.py':
-`# parser.py
-
-from lexer import TokenType
-
-
-class ASTNode:
-    def __init__(self, type, value=None, children=None):
-        self.type = type
-        self.value = value
-        self.children = children or []
-
-
-    def __repr__(self, level=0):
-
-        result = "  " * level + self.type
-
-        if self.value:
-            result += f": {self.value}"
-
-        for child in self.children:
-            result += "\\n" + child.__repr__(level + 1)
-
-        return result
-
-
-
-class Parser:
-
-    def __init__(self, tokens):
-        self.tokens = tokens
-        self.position = 0
-
-
-
-    def current(self):
-        return self.tokens[self.position]
-
-
-
-    def eat(self, token_type):
-
-        token = self.current()
-
-        if token.type != token_type:
-            raise Exception(
-                f"Expected {token_type}, got {token.type}"
-            )
-
-        self.position += 1
-
-        return token
-
-
-
-    def parse(self):
-
-        program = ASTNode("PROGRAM")
-
-        while self.current().type != TokenType.EOF:
-
-            program.children.append(
-                self.statement()
-            )
-
-        return program
-
-
-
-    def statement(self):
-
-        token = self.current()
-
-
-        # Main:
-        if token.type == TokenType.MAIN:
-
-            return self.main_block()
-
-
-
-        # Print x;
-        if token.type == TokenType.PRINT:
-
-            return self.print_statement()
-
-
-
-        # x = value;
-        if token.type == TokenType.IDENTIFIER:
-
-            return self.assignment()
-
-
-
-        raise Exception(
-            f"Unknown statement {token}"
-        )
-
-
-
-    def main_block(self):
-
-        self.eat(TokenType.MAIN)
-
-        self.eat(TokenType.COLON)
-
-
-        main = ASTNode("MAIN")
-
-
-        while (
-            self.current().type != TokenType.EOF
-        ):
-
-            main.children.append(
-                self.statement()
-            )
-
-
-        return main
-
-
-
-    def print_statement(self):
-
-        self.eat(TokenType.PRINT)
-
-
-        value = self.expression()
-
-
-        self.eat(TokenType.SEMICOLON)
-
-
-        return ASTNode(
-            "PRINT",
-            children=[value]
-        )
-
-
-
-    def assignment(self):
-
-        name = self.eat(
-            TokenType.IDENTIFIER
-        )
-
-
-        self.eat(
-            TokenType.EQUAL
-        )
-
-
-        value = self.expression()
-
-
-        self.eat(
-            TokenType.SEMICOLON
-        )
-
-
-        return ASTNode(
-            "ASSIGN",
-            name.value,
-            [value]
-        )
-
-
-
-    def expression(self):
-
-        left = self.term()
-
-
-        while self.current().type in (
-            TokenType.PLUS,
-            TokenType.MINUS
-        ):
-
-            operator = self.current()
-
-            self.position += 1
-
-
-            right = self.term()
-
-
-            left = ASTNode(
-                "OPERATOR",
-                operator.type.name,
-                [
-                    left,
-                    right
-                ]
-            )
-
-
-        return left
-
-
-
-    def term(self):
-
-        token = self.current()
-
-
-        if token.type == TokenType.NUMBER:
-
-            self.position += 1
-
-            return ASTNode(
-                "NUMBER",
-                token.value
-            )
-
-
-        if token.type == TokenType.IDENTIFIER:
-
-            self.position += 1
-
-            return ASTNode(
-                "VARIABLE",
-                token.value
-            )
-
-
-        raise Exception(
-            f"Invalid expression {token}"
-        )
-`,
-  'interpreter.py':
-`# interpreter.py
-
-from parser import ASTNode
-
-
-class Interpreter:
-
-    def __init__(self, tree):
-        self.tree = tree
-
-        # Stores variables
-        self.variables = {}
-
-
-
-    def run(self):
-
-        self.execute(self.tree)
-
-
-
-    def execute(self, node):
-
-        if node.type == "PROGRAM":
-
-            for child in node.children:
-                self.execute(child)
-
-
-
-        elif node.type == "MAIN":
-
-            for child in node.children:
-                self.execute(child)
-
-
-
-        elif node.type == "ASSIGN":
-
-            value = self.evaluate(
-                node.children[0]
-            )
-
-            self.variables[node.value] = value
-
-
-
-        elif node.type == "PRINT":
-
-            value = self.evaluate(
-                node.children[0]
-            )
-
-            print(value)
-
-
-
-    def evaluate(self, node):
-
-
-        # Number
-        if node.type == "NUMBER":
-
-            return node.value
-
-
-
-        # Variable
-        if node.type == "VARIABLE":
-
-            if node.value not in self.variables:
-                raise Exception(
-                    f"Variable {node.value} not found"
-                )
-
-            return self.variables[node.value]
-
-
-
-        # Math operation
-        if node.type == "OPERATOR":
-
-            left = self.evaluate(
-                node.children[0]
-            )
-
-            right = self.evaluate(
-                node.children[1]
-            )
-
-
-            if node.value == "PLUS":
-                return left + right
-
-
-            if node.value == "MINUS":
-                return left - right
-
-
-
-        raise Exception(
-            f"Unknown node {node.type}"
-        )
-`,
-  'main.py':
-`# main.py — driver that Piston actually executes for the RE tab
-import sys
-from lexer import Lexer
-from parser import Parser
-from interpreter import Interpreter
-
-
-def main():
-    try:
-        with open('program.re', 'r') as f:
-            code = f.read()
-    except FileNotFoundError:
-        print('No RE source file found.', file=sys.stderr)
-        sys.exit(1)
-
-    try:
-        tokens = Lexer(code).tokenize()
-        tree = Parser(tokens).parse()
-        Interpreter(tree).run()
-    except Exception as e:
-        print(f'RE error: {e}', file=sys.stderr)
-        sys.exit(1)
-
-
-if __name__ == '__main__':
-    main()
-`
+Print y;`;
+
+const LANG_CONFIG = {
+  asm: { filename: 'program.asm' },
+  re:  { filename: 'program.re' }
 };
 
 let currentLang = 'asm';
-const buffers = { asm: ASM_EXAMPLES.sum, python: REMOTE.python.starter, c: REMOTE.c.starter, java: REMOTE.java.starter, re: REMOTE.re.starter };
-const outputsHTML = { asm: '', python: '', c: '', java: '', re: '' };
+const buffers = { asm: ASM_EXAMPLES.sum, re: RE_STARTER };
+const outputsHTML = { asm: '', re: '' };
 
 let state = null;
 
@@ -1191,62 +571,329 @@ function runAsm(){
   }, delay);
 }
 
-// ---- remote languages (Python / C / Java / RE via Piston) ----
-async function runRemote(){
-  const cfg = REMOTE[currentLang];
+// =====================================================================
+// RE language — client-side lexer / parser / interpreter
+// Ported line-for-line (same tokens, same grammar, same semantics) from
+// the original Python lexer.py / parser.py / interpreter.py.
+// =====================================================================
+
+const RE_TokenType = {
+  NUMBER: 'NUMBER',
+  STRING: 'STRING',
+  IDENTIFIER: 'IDENTIFIER',
+
+  MAIN: 'MAIN',
+  PRINT: 'PRINT',
+  RETURN: 'RETURN',
+  IF: 'IF',
+  ELSE: 'ELSE',
+  FOR: 'FOR',
+
+  PLUS: 'PLUS',
+  MINUS: 'MINUS',
+  MULTIPLY: 'MULTIPLY',
+  DIVIDE: 'DIVIDE',
+
+  EQUAL: 'EQUAL',
+  GREATER: 'GREATER',
+  LESS: 'LESS',
+
+  COLON: 'COLON',
+  COMMA: 'COMMA',
+  SEMICOLON: 'SEMICOLON',
+
+  LPAREN: 'LPAREN',
+  RPAREN: 'RPAREN',
+
+  EOF: 'EOF'
+};
+
+const RE_KEYWORDS = {
+  'Main': RE_TokenType.MAIN,
+  'Print': RE_TokenType.PRINT,
+  'Return': RE_TokenType.RETURN,
+  'If': RE_TokenType.IF,
+  'Else': RE_TokenType.ELSE,
+  'For': RE_TokenType.FOR
+};
+
+class RE_Token {
+  constructor(type, value = null){
+    this.type = type;
+    this.value = value;
+  }
+}
+
+class RE_Lexer {
+  constructor(text){
+    this.text = text;
+    this.position = 0;
+  }
+
+  tokenize(){
+    const tokens = [];
+
+    while(this.position < this.text.length){
+      const char = this.text[this.position];
+
+      // Ignore spaces
+      if(/\s/.test(char)){
+        this.position += 1;
+        continue;
+      }
+
+      // Numbers
+      if(/[0-9]/.test(char)){
+        let number = '';
+        while(this.position < this.text.length && /[0-9]/.test(this.text[this.position])){
+          number += this.text[this.position];
+          this.position += 1;
+        }
+        tokens.push(new RE_Token(RE_TokenType.NUMBER, parseInt(number, 10)));
+        continue;
+      }
+
+      // Strings
+      if(char === '"'){
+        this.position += 1;
+        let str = '';
+        while(this.text[this.position] !== '"'){
+          if(this.position >= this.text.length){
+            throw new Error('unterminated string literal');
+          }
+          str += this.text[this.position];
+          this.position += 1;
+        }
+        this.position += 1;
+        tokens.push(new RE_Token(RE_TokenType.STRING, str));
+        continue;
+      }
+
+      // Identifier / Keyword
+      if(/[A-Za-z]/.test(char)){
+        let word = '';
+        while(this.position < this.text.length && /[A-Za-z0-9]/.test(this.text[this.position])){
+          word += this.text[this.position];
+          this.position += 1;
+        }
+        if(word in RE_KEYWORDS){
+          tokens.push(new RE_Token(RE_KEYWORDS[word]));
+        } else {
+          tokens.push(new RE_Token(RE_TokenType.IDENTIFIER, word));
+        }
+        continue;
+      }
+
+      // Symbols
+      const symbols = {
+        '=': RE_TokenType.EQUAL,
+        '+': RE_TokenType.PLUS,
+        '-': RE_TokenType.MINUS,
+        '*': RE_TokenType.MULTIPLY,
+        '/': RE_TokenType.DIVIDE,
+        '>': RE_TokenType.GREATER,
+        '<': RE_TokenType.LESS,
+        ':': RE_TokenType.COLON,
+        ',': RE_TokenType.COMMA,
+        ';': RE_TokenType.SEMICOLON,
+        '(': RE_TokenType.LPAREN,
+        ')': RE_TokenType.RPAREN
+      };
+
+      if(char in symbols){
+        tokens.push(new RE_Token(symbols[char]));
+        this.position += 1;
+        continue;
+      }
+
+      // Unknown character
+      throw new Error(`Unknown character: ${char}`);
+    }
+
+    tokens.push(new RE_Token(RE_TokenType.EOF));
+    return tokens;
+  }
+}
+
+class RE_ASTNode {
+  constructor(type, value = null, children = null){
+    this.type = type;
+    this.value = value;
+    this.children = children || [];
+  }
+}
+
+class RE_Parser {
+  constructor(tokens){
+    this.tokens = tokens;
+    this.position = 0;
+  }
+
+  current(){
+    return this.tokens[this.position];
+  }
+
+  eat(tokenType){
+    const token = this.current();
+    if(token.type !== tokenType){
+      throw new Error(`Expected ${tokenType}, got ${token.type}`);
+    }
+    this.position += 1;
+    return token;
+  }
+
+  parse(){
+    const program = new RE_ASTNode('PROGRAM');
+    while(this.current().type !== RE_TokenType.EOF){
+      program.children.push(this.statement());
+    }
+    return program;
+  }
+
+  statement(){
+    const token = this.current();
+
+    // Main:
+    if(token.type === RE_TokenType.MAIN){
+      return this.mainBlock();
+    }
+
+    // Print x;
+    if(token.type === RE_TokenType.PRINT){
+      return this.printStatement();
+    }
+
+    // x = value;
+    if(token.type === RE_TokenType.IDENTIFIER){
+      return this.assignment();
+    }
+
+    throw new Error(`Unknown statement ${token.type}`);
+  }
+
+  mainBlock(){
+    this.eat(RE_TokenType.MAIN);
+    this.eat(RE_TokenType.COLON);
+
+    const main = new RE_ASTNode('MAIN');
+
+    while(this.current().type !== RE_TokenType.EOF){
+      main.children.push(this.statement());
+    }
+
+    return main;
+  }
+
+  printStatement(){
+    this.eat(RE_TokenType.PRINT);
+    const value = this.expression();
+    this.eat(RE_TokenType.SEMICOLON);
+    return new RE_ASTNode('PRINT', null, [value]);
+  }
+
+  assignment(){
+    const name = this.eat(RE_TokenType.IDENTIFIER);
+    this.eat(RE_TokenType.EQUAL);
+    const value = this.expression();
+    this.eat(RE_TokenType.SEMICOLON);
+    return new RE_ASTNode('ASSIGN', name.value, [value]);
+  }
+
+  expression(){
+    let left = this.term();
+
+    while(this.current().type === RE_TokenType.PLUS || this.current().type === RE_TokenType.MINUS){
+      const operator = this.current();
+      this.position += 1;
+      const right = this.term();
+      left = new RE_ASTNode('OPERATOR', operator.type, [left, right]);
+    }
+
+    return left;
+  }
+
+  term(){
+    const token = this.current();
+
+    if(token.type === RE_TokenType.NUMBER){
+      this.position += 1;
+      return new RE_ASTNode('NUMBER', token.value);
+    }
+
+    if(token.type === RE_TokenType.IDENTIFIER){
+      this.position += 1;
+      return new RE_ASTNode('VARIABLE', token.value);
+    }
+
+    throw new Error(`Invalid expression ${token.type}`);
+  }
+}
+
+class RE_Interpreter {
+  constructor(tree){
+    this.tree = tree;
+    this.variables = {};
+  }
+
+  run(){
+    this.execute(this.tree);
+  }
+
+  execute(node){
+    if(node.type === 'PROGRAM'){
+      node.children.forEach(child => this.execute(child));
+    }
+    else if(node.type === 'MAIN'){
+      node.children.forEach(child => this.execute(child));
+    }
+    else if(node.type === 'ASSIGN'){
+      const value = this.evaluate(node.children[0]);
+      this.variables[node.value] = value;
+    }
+    else if(node.type === 'PRINT'){
+      const value = this.evaluate(node.children[0]);
+      log(String(value), 'ok');
+    }
+  }
+
+  evaluate(node){
+    if(node.type === 'NUMBER'){
+      return node.value;
+    }
+
+    if(node.type === 'VARIABLE'){
+      if(!(node.value in this.variables)){
+        throw new Error(`Variable ${node.value} not found`);
+      }
+      return this.variables[node.value];
+    }
+
+    if(node.type === 'OPERATOR'){
+      const left = this.evaluate(node.children[0]);
+      const right = this.evaluate(node.children[1]);
+
+      if(node.value === RE_TokenType.PLUS) return left + right;
+      if(node.value === RE_TokenType.MINUS) return left - right;
+    }
+
+    throw new Error(`Unknown node ${node.type}`);
+  }
+}
+
+function runREProgram(){
   const code = codeEl.value;
-  buffers[currentLang] = code;
-  riStatus.textContent = 'compiling & running…';
-  riExit.textContent = '—';
-  riRuntime.textContent = cfg.piston;
-  clearConsole('// waiting on a response from the execution service…');
-  runBtn.disabled = true;
-
-  // RE is executed by shipping its own lexer/parser/interpreter (written in Python)
-  // alongside the user's RE source as separate files in the same Piston request.
-  const files = currentLang === 're'
-    ? [
-        { name: 'main.py', content: RE_RUNTIME_FILES['main.py'] },
-        { name: 'lexer.py', content: RE_RUNTIME_FILES['lexer.py'] },
-        { name: 'parser.py', content: RE_RUNTIME_FILES['parser.py'] },
-        { name: 'interpreter.py', content: RE_RUNTIME_FILES['interpreter.py'] },
-        { name: 'program.re', content: code }
-      ]
-    : [ { name: cfg.filename, content: code } ];
-
+  buffers.re = code;
+  clearConsole('');
+  statusEl.textContent = 'Running…';
   try{
-    const res = await fetch('https://emkc.org/api/v2/piston/execute', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        language: cfg.piston,
-        version: '*',
-        files: files,
-        stdin: document.getElementById('stdin').value
-      })
-    });
-    if(!res.ok) throw new Error('execution service returned HTTP ' + res.status);
-    const data = await res.json();
-
-    let out = '';
-    if(data.compile && (data.compile.stdout || data.compile.stderr)){
-      out += (data.compile.stderr || '') + (data.compile.stdout || '');
-    }
-    if(data.run){
-      out += (data.run.stdout || '');
-      if(data.run.stderr) out += (out ? '\n' : '') + data.run.stderr;
-      riExit.textContent = data.run.code;
-    }
-    riRuntime.textContent = (cfg.displayName || cfg.piston) + (data.version ? ' (' + cfg.piston + ' ' + data.version + ')' : '');
-    riStatus.textContent = (data.run && data.run.code === 0) ? 'done' : 'finished with errors';
-    consoleEl.textContent = out || '(no output)';
+    const tokens = new RE_Lexer(code).tokenize();
+    const tree = new RE_Parser(tokens).parse();
+    new RE_Interpreter(tree).run();
+    if(!consoleEl.textContent) clearConsole('// (no output)');
+    statusEl.textContent = 'Done.';
   } catch(e){
-    riStatus.textContent = 'failed';
-    consoleEl.textContent = 'Error: ' + e.message +
-      '\n\nThis calls a free public execution API (Piston) since GitHub Pages can\'t run a compiler itself. ' +
-      'It may be temporarily rate-limited or unreachable — try again in a moment.';
-  } finally {
-    runBtn.disabled = false;
+    log('RE error: ' + e.message, 'err');
+    statusEl.innerHTML = `<span style="color:var(--red)">RE error: ${e.message}</span>`;
   }
 }
 
@@ -1260,17 +907,15 @@ function switchLang(lang){
   document.querySelectorAll('.langtab').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
 
   const isAsm = lang === 'asm';
-  const isRe = lang === 're';
   asmPanel.style.display = isAsm ? '' : 'none';
-  rePanel.style.display = isRe ? '' : 'none';
-  remotePanel.style.display = isAsm ? 'none' : '';
+  rePanel.style.display = isAsm ? 'none' : '';
   speedWrap.style.display = isAsm ? '' : 'none';
   stepBtn.style.display = isAsm ? '' : 'none';
   examplesSel.style.display = isAsm ? '' : 'none';
   pcLabel.style.display = isAsm ? '' : 'none';
   resetBtn.textContent = isAsm ? 'Reset' : 'Reset code';
 
-  filenameLabel.textContent = isAsm ? 'program.asm' : REMOTE[lang].filename;
+  filenameLabel.textContent = LANG_CONFIG[lang].filename;
   codeEl.value = buffers[lang];
   updateGutter();
 
@@ -1278,13 +923,8 @@ function switchLang(lang){
     resetMachine();
   } else {
     consoleEl.innerHTML = outputsHTML[lang] || '<span class="sys">// program output appears here</span>';
-    riStatus.textContent = 'idle'; riExit.textContent = '—';
-    riRuntime.textContent = REMOTE[lang].displayName || REMOTE[lang].piston;
-    statusEl.textContent = 'Ready. Press Run to compile & execute via the Piston API.';
+    statusEl.textContent = 'Ready. Press Run to interpret the RE source in-browser.';
     highlightLine(null);
-    remoteNote.innerHTML = isRe
-      ? 'GitHub Pages only serves static files — it can\'t run a compiler. <b>RE</b> is a custom language: its lexer, parser and interpreter (all Python) are bundled alongside your RE source and sent together to <b>Piston</b>, a free public code-execution API, which runs them and sends back stdout, stderr and the exit code. It\'s rate-limited and best-effort.'
-      : 'GitHub Pages only serves static files — it can\'t run a compiler. So Python, C and Java here are sent to <b>Piston</b>, a free public code-execution API, which compiles/runs the code and sends back stdout, stderr and the exit code. It\'s rate-limited and best-effort — for anything serious, run it locally instead.';
   }
 }
 
@@ -1294,11 +934,11 @@ document.getElementById('langbar').addEventListener('click', (e)=>{
 });
 
 stepBtn.addEventListener('click', ()=>{ stopRun(); stepMachine(); });
-runBtn.addEventListener('click', ()=>{ currentLang === 'asm' ? runAsm() : runRemote(); });
+runBtn.addEventListener('click', ()=>{ currentLang === 'asm' ? runAsm() : runREProgram(); });
 resetBtn.addEventListener('click', ()=>{
   stopRun();
   if(currentLang === 'asm'){ resetMachine(); }
-  else { codeEl.value = REMOTE[currentLang].starter; buffers[currentLang] = codeEl.value; updateGutter(); clearConsole('// program output appears here'); riStatus.textContent='idle'; riExit.textContent='—'; }
+  else { codeEl.value = RE_STARTER; buffers.re = codeEl.value; updateGutter(); clearConsole('// program output appears here'); statusEl.textContent = 'Ready. Press Run to interpret the RE source in-browser.'; }
 });
 examplesSel.addEventListener('change', (e)=>{
   const key = e.target.value;
