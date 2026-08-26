@@ -1,100 +1,584 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <style>
-        :root { --bg: #0f172a; --glass: rgba(255, 255, 255, 0.05); }
-        body { 
-            background: var(--bg); color: white; font-family: 'Segoe UI', sans-serif;
-            margin: 0; padding: 15px; overflow-x: hidden;
-        }
-        /* Glassmorphism Card */
-        .profile-header {
-            background: var(--glass);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255,255,255,0.1);
-            border-radius: 20px;
-            padding: 25px;
-            text-align: center;
-            margin-bottom: 20px;
-        }
-        .avatar { width: 100px; height: 100px; border-radius: 50%; border: 2px solid #3b82f6; }
-        .nickname { font-size: 24px; font-weight: bold; margin: 10px 0 5px; }
-        .stats { color: #94a3b8; font-size: 14px; }
-        
-        /* Akasha-style Character Grid */
-        .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-        .char-card {
-            background: var(--glass);
-            border-radius: 12px;
-            padding: 10px;
-            text-align: center;
-            transition: 0.3s;
-        }
-        .char-card img { width: 100%; border-radius: 8px; }
-        .char-name { font-size: 12px; margin-top: 5px; color: #cbd5e1; }
-        
-        #loading { text-align: center; margin-top: 50px; font-style: italic; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASM // Playground</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0b0d0a;
+    --panel: #12140f;
+    --panel-2: #171a13;
+    --line: #2a2e22;
+    --amber: #ffb02e;
+    --amber-dim: #8a5f1c;
+    --green: #7fd858;
+    --red: #ff5a5a;
+    --text: #d8d6c9;
+    --text-dim: #7a7d6f;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(1200px 600px at 15% -10%, rgba(255,176,46,0.06), transparent 60%),
+      radial-gradient(1000px 500px at 100% 10%, rgba(127,216,88,0.05), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:'IBM Plex Mono', monospace;
+    min-height:100vh;
+  }
+  .scanlines{
+    pointer-events:none;
+    position:fixed; inset:0; z-index:50;
+    background:repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0px, rgba(0,0,0,0) 2px, rgba(0,0,0,0.06) 3px);
+    mix-blend-mode:multiply;
+    opacity:0.5;
+  }
+  header{
+    padding:28px clamp(16px,4vw,48px) 18px;
+    border-bottom:1px solid var(--line);
+    display:flex; align-items:baseline; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  }
+  .brand{display:flex; align-items:baseline; gap:14px;}
+  .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px var(--amber);display:inline-block;}
+  h1{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:22px; font-weight:700; letter-spacing:0.5px; margin:0; color:#f2efe4;
+  }
+  h1 span{color:var(--amber);}
+  .tag{font-size:12px; color:var(--text-dim); letter-spacing:0.08em; text-transform:uppercase;}
+  .sub{font-size:12.5px; color:var(--text-dim); max-width:520px; line-height:1.5;}
+
+  main{
+    display:grid;
+    grid-template-columns: 1.3fr 0.9fr;
+    gap:18px;
+    padding:20px clamp(16px,4vw,48px) 48px;
+  }
+  @media (max-width: 980px){ main{grid-template-columns:1fr;} }
+
+  .card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:3px;
+    overflow:hidden;
+  }
+  .card-head{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:10px 14px;
+    background:var(--panel-2);
+    border-bottom:1px solid var(--line);
+    font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-dim);
+  }
+  .card-head b{color:var(--text); font-weight:600; letter-spacing:0.06em;}
+
+  /* editor */
+  .editor-wrap{ display:flex; }
+  .gutter{
+    width:40px; padding:14px 0; text-align:right; user-select:none;
+    color:var(--text-dim); font-size:13px; line-height:21px; background:var(--panel-2);
+    border-right:1px solid var(--line);
+  }
+  .gutter .g-row{ padding-right:8px; position:relative; height:21px; }
+  .gutter .g-row.active::after{
+    content:'▸'; position:absolute; left:4px; color:var(--amber); text-shadow:0 0 6px var(--amber);
+  }
+  textarea#code{
+    flex:1; min-height:420px; resize:vertical;
+    background:transparent; color:var(--text); border:none; outline:none;
+    font-family:'IBM Plex Mono', monospace; font-size:13.5px; line-height:21px;
+    padding:14px; white-space:pre; overflow:auto;
+  }
+
+  .toolbar{ display:flex; gap:8px; padding:12px 14px; border-top:1px solid var(--line); flex-wrap:wrap; align-items:center;}
+  button{
+    font-family:inherit; font-size:12px; letter-spacing:0.05em; text-transform:uppercase;
+    background:var(--panel-2); color:var(--text); border:1px solid var(--line);
+    padding:9px 14px; border-radius:2px; cursor:pointer; transition:all .15s ease;
+  }
+  button:hover{ border-color:var(--amber-dim); color:#fff; }
+  button.primary{ background:linear-gradient(180deg, #2a2110, #1a1608); border-color:var(--amber); color:var(--amber); }
+  button.primary:hover{ box-shadow:0 0 12px rgba(255,176,46,0.25); }
+  button:disabled{ opacity:0.35; cursor:not-allowed; }
+  select{
+    font-family:inherit; font-size:12px; background:var(--panel-2); color:var(--text);
+    border:1px solid var(--line); padding:8px 10px; border-radius:2px;
+  }
+  .spacer{flex:1;}
+  .speed{display:flex; align-items:center; gap:8px; font-size:11px; color:var(--text-dim);}
+
+  /* console */
+  #console{
+    min-height:120px; max-height:220px; overflow:auto;
+    padding:14px; font-size:13px; line-height:1.6; white-space:pre-wrap;
+    color:var(--green);
+  }
+  #console .err{ color:var(--red); }
+  #console .sys{ color:var(--text-dim); }
+
+  /* registers */
+  .regs{ display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--line); }
+  .reg{ background:var(--panel); padding:10px 14px; display:flex; justify-content:space-between; align-items:center; }
+  .reg .name{ font-size:12px; color:var(--text-dim); letter-spacing:0.05em; }
+  .reg .val{ font-size:15px; color:var(--amber); font-weight:600; font-variant-numeric:tabular-nums; }
+  .reg .val.zero{ color:var(--text-dim); }
+
+  .flags{ display:flex; gap:0; border-top:1px solid var(--line); }
+  .flag{ flex:1; padding:10px; text-align:center; border-right:1px solid var(--line); }
+  .flag:last-child{ border-right:none; }
+  .flag .fname{ font-size:10px; color:var(--text-dim); letter-spacing:0.1em; }
+  .flag .fled{ width:8px; height:8px; border-radius:50%; margin:6px auto 0; background:#333; }
+  .flag .fled.on{ background:var(--green); box-shadow:0 0 8px var(--green); }
+
+  .stack-list{ padding:10px 14px; max-height:160px; overflow:auto; font-size:12.5px; }
+  .stack-row{ display:flex; justify-content:space-between; padding:4px 0; border-bottom:1px dashed var(--line); color:var(--text-dim); }
+  .stack-row:first-child{ color:var(--amber); }
+  .empty-note{ color:var(--text-dim); font-size:12px; padding:10px 14px; }
+
+  .status-line{ font-size:11px; color:var(--text-dim); padding:0 14px 12px; }
+  .status-line b{ color:var(--amber); }
+
+  footer{ text-align:center; padding:20px; color:var(--text-dim); font-size:11px; letter-spacing:0.05em; }
+  footer a{ color:var(--amber-dim); text-decoration:none; }
+</style>
 </head>
 <body>
-    <div id="loading">✨ Synchronizing with Akasha...</div>
-    
-    <div id="main-content" style="display: none;">
-        <div class="profile-header">
-            <img id="player-avatar" class="avatar" src="">
-            <div id="nickname" class="nickname"></div>
-            <div id="stats" class="stats"></div>
-        </div>
+<div class="scanlines"></div>
 
-        <h3 style="margin-left: 5px;">Showcase</h3>
-        <div class="grid" id="char-grid"></div>
+<header>
+  <div>
+    <div class="brand"><span class="dot"></span><h1>ASM <span>// playground</span></h1></div>
+    <div class="tag">a tiny assembly machine, running entirely in your browser</div>
+  </div>
+  <div class="sub">Registers, flags, a stack, and jumps. No install, no server — write instructions on the left, watch the machine execute them on the right.</div>
+</header>
+
+<main>
+  <div class="left-col">
+    <div class="card">
+      <div class="card-head"><b>program.asm</b><span id="lineCount">1 line</span></div>
+      <div class="editor-wrap">
+        <div class="gutter" id="gutter"><div class="g-row">1</div></div>
+        <textarea id="code" spellcheck="false"></textarea>
+      </div>
+      <div class="toolbar">
+        <select id="examples">
+          <option value="">Load example…</option>
+          <option value="sum">Sum 1 to N</option>
+          <option value="fib">Fibonacci</option>
+          <option value="fact">Factorial (CALL/RET)</option>
+          <option value="fizz">FizzBuzz-ish</option>
+        </select>
+        <div class="spacer"></div>
+        <div class="speed">
+          <span>speed</span>
+          <input type="range" id="speed" min="1" max="100" value="60">
+        </div>
+        <button id="stepBtn">Step</button>
+        <button id="runBtn" class="primary">Run</button>
+        <button id="resetBtn">Reset</button>
+      </div>
     </div>
 
-    <script>
-        const tg = window.Telegram.WebApp;
-        tg.expand(); // Make it full screen immediately
-        tg.ready();
+    <div class="card" style="margin-top:16px;">
+      <div class="card-head"><b>output</b><span id="pcLabel">pc: —</span></div>
+      <div id="console"><span class="sys">// program output appears here</span></div>
+    </div>
+    <div class="status-line" id="status">Ready.</div>
+  </div>
 
-        async function fetchProfile() {
-            const user = tg.initDataUnsafe.user;
-            if (!user) return;
+  <div class="right-col">
+    <div class="card">
+      <div class="card-head"><b>registers</b></div>
+      <div class="regs" id="regs"></div>
+      <div class="flags" id="flags"></div>
+    </div>
 
-            try {
-                // Point this to your FastAPI domain
-                const response = await fetch(`https://your-api.com/api/profile/${user.id}`);
-                const data = await response.json();
+    <div class="card" style="margin-top:16px;">
+      <div class="card-head"><b>stack</b><span id="spLabel">sp: 0</span></div>
+      <div class="stack-list" id="stack"><div class="empty-note">empty</div></div>
+    </div>
 
-                if (data.error) throw new Error(data.error);
+    <div class="card" style="margin-top:16px;">
+      <div class="card-head"><b>reference</b></div>
+      <div style="padding:14px; font-size:12px; line-height:1.9; color:var(--text-dim);">
+        <b style="color:var(--text)">mov</b> dst, src &nbsp;
+        <b style="color:var(--text)">add/sub/mul/div</b> dst, src &nbsp;
+        <b style="color:var(--text)">inc/dec</b> dst<br>
+        <b style="color:var(--text)">and/or/xor/not/shl/shr</b><br>
+        <b style="color:var(--text)">cmp</b> a, b &nbsp;
+        <b style="color:var(--text)">jmp/je/jne/jg/jge/jl/jle</b> label<br>
+        <b style="color:var(--text)">push/pop</b> reg &nbsp;
+        <b style="color:var(--text)">call/ret</b><br>
+        <b style="color:var(--text)">print</b> reg &nbsp;
+        <b style="color:var(--text)">printc</b> reg &nbsp;
+        <b style="color:var(--text)">halt</b><br>
+        registers: <b style="color:var(--text)">eax ebx ecx edx esi edi</b><br>
+        labels end with <b style="color:var(--text)">:</b>, comments start with <b style="color:var(--text)">;</b>
+      </div>
+    </div>
+  </div>
+</main>
 
-                // Fill Header
-                document.getElementById('player-avatar').src = `https://enka.network/ui/${data.player.profilePicture.icon}.png`;
-                document.getElementById('nickname').innerText = data.player.nickname;
-                document.getElementById('stats').innerText = `AR ${data.player.level} • World Level ${data.player.worldLevel}`;
+<footer>built with plain HTML/CSS/JS — drop this file in a repo, enable GitHub Pages, done.</footer>
 
-                // Fill Characters
-                const grid = document.getElementById('char-grid');
-                data.characters.forEach(char => {
-                    const card = document.createElement('div');
-                    card.className = 'char-card';
-                    card.innerHTML = `
-                        <img src="https://enka.network/ui/UI_AvatarIcon_Side_${char.avatarId}.png">
-                        <div class="char-name">Lvl ${char.propMap[4001].val}</div>
-                    `;
-                    grid.appendChild(card);
-                });
+<script>
+const REG_NAMES = ['eax','ebx','ecx','edx','esi','edi'];
+const codeEl = document.getElementById('code');
+const gutterEl = document.getElementById('gutter');
+const consoleEl = document.getElementById('console');
+const regsEl = document.getElementById('regs');
+const flagsEl = document.getElementById('flags');
+const stackEl = document.getElementById('stack');
+const statusEl = document.getElementById('status');
+const pcLabel = document.getElementById('pcLabel');
+const spLabel = document.getElementById('spLabel');
+const lineCount = document.getElementById('lineCount');
 
-                document.getElementById('loading').style.display = 'none';
-                document.getElementById('main-content').style.display = 'block';
+const EXAMPLES = {
+sum:
+`; sum numbers 1..6
+mov eax, 0      ; accumulator
+mov ebx, 1      ; counter
+loop_top:
+  cmp ebx, 7
+  jg loop_end
+  add eax, ebx
+  inc ebx
+  jmp loop_top
+loop_end:
+  print eax
+  halt`,
+fib:
+`; first 10 fibonacci numbers
+mov eax, 0      ; fib(n-2)
+mov ebx, 1      ; fib(n-1)
+mov ecx, 10     ; how many to print
+fib_loop:
+  cmp ecx, 0
+  je fib_done
+  print eax
+  mov edx, eax
+  add edx, ebx
+  mov eax, ebx
+  mov ebx, edx
+  dec ecx
+  jmp fib_loop
+fib_done:
+  halt`,
+fact:
+`; factorial via call/ret
+mov eax, 5      ; compute 5!
+push eax
+call factorial
+print eax
+halt
 
-            } catch (err) {
-                document.getElementById('loading').innerText = "❌ Please /login in the bot first!";
-            }
-        }
+factorial:
+  pop ebx        ; n
+  mov ecx, 1     ; result
+  cmp ebx, 1
+  jle fact_base
+fact_loop:
+  cmp ebx, 1
+  jle fact_ret
+  mul ecx, ebx
+  dec ebx
+  jmp fact_loop
+fact_base:
+  mov ecx, 1
+fact_ret:
+  mov eax, ecx
+  ret`,
+fizz:
+`; print 1..15, with markers every 3rd/5th via flags only
+mov ecx, 1
+fz_loop:
+  cmp ecx, 16
+  je fz_done
+  print ecx
+  inc ecx
+  jmp fz_loop
+fz_done:
+  halt`
+};
 
-        fetchProfile();
-    </script>
+let state = null;
+
+function freshState(){
+  const regs = {};
+  REG_NAMES.forEach(r => regs[r] = 0);
+  return {
+    regs,
+    flags: {ZF:false, SF:false},
+    stack: [],
+    callStack: [],
+    pc: 0,
+    running: false,
+    halted: false,
+    program: null,
+    labels: null,
+    steps: 0
+  };
+}
+
+function log(msg, cls){
+  const span = document.createElement('div');
+  if(cls) span.className = cls;
+  span.textContent = msg;
+  consoleEl.appendChild(span);
+  consoleEl.scrollTop = consoleEl.scrollHeight;
+}
+function clearConsole(){
+  consoleEl.innerHTML = '<span class="sys">// program output appears here</span>';
+}
+
+function updateGutter(){
+  const lines = codeEl.value.split('\n');
+  lineCount.textContent = lines.length + (lines.length===1?' line':' lines');
+  gutterEl.innerHTML = lines.map((_,i)=>`<div class="g-row" data-l="${i+1}">${i+1}</div>`).join('');
+}
+codeEl.addEventListener('input', updateGutter);
+codeEl.addEventListener('scroll', ()=>{ gutterEl.scrollTop = codeEl.scrollTop; });
+
+function highlightLine(lineNo){
+  gutterEl.querySelectorAll('.g-row').forEach(r=>r.classList.remove('active'));
+  if(lineNo!=null){
+    const row = gutterEl.querySelector(`.g-row[data-l="${lineNo}"]`);
+    if(row) row.classList.add('active');
+  }
+}
+
+function renderRegs(){
+  regsEl.innerHTML = REG_NAMES.map(r=>{
+    const v = state.regs[r];
+    return `<div class="reg"><span class="name">${r}</span><span class="val ${v===0?'zero':''}">${v}</span></div>`;
+  }).join('');
+  flagsEl.innerHTML = `
+    <div class="flag"><div class="fname">ZF</div><div class="fled ${state.flags.ZF?'on':''}"></div></div>
+    <div class="flag"><div class="fname">SF</div><div class="fled ${state.flags.SF?'on':''}"></div></div>
+  `;
+  spLabel.textContent = 'sp: ' + state.stack.length;
+  if(state.stack.length===0){
+    stackEl.innerHTML = '<div class="empty-note">empty</div>';
+  } else {
+    stackEl.innerHTML = state.stack.slice().reverse().map((v,i)=>
+      `<div class="stack-row"><span>[${state.stack.length-1-i}]</span><span>${v}</span></div>`
+    ).join('');
+  }
+  pcLabel.textContent = state.halted ? 'pc: halted' : ('pc: ' + state.pc);
+}
+
+// ---- assembler ----
+function assemble(src){
+  const rawLines = src.split('\n');
+  const program = [];
+  const labels = {};
+  const lineMap = []; // instruction index -> source line number (1-based)
+
+  rawLines.forEach((raw, idx) => {
+    let line = raw.split(';')[0].trim();
+    if(!line) return;
+    if(line.endsWith(':')){
+      const label = line.slice(0,-1).trim();
+      labels[label] = program.length;
+      return;
+    }
+    const spaceIdx = line.indexOf(' ');
+    let op, rest;
+    if(spaceIdx === -1){ op = line; rest = ''; }
+    else { op = line.slice(0, spaceIdx); rest = line.slice(spaceIdx+1); }
+    op = op.toLowerCase();
+    const args = rest.split(',').map(a=>a.trim()).filter(a=>a.length);
+    program.push({op, args, line: idx+1});
+    lineMap.push(idx+1);
+  });
+  return {program, labels};
+}
+
+function resolveVal(token){
+  if(token === undefined) return 0;
+  if(REG_NAMES.includes(token)) return state.regs[token];
+  if(/^-?0x[0-9a-f]+$/i.test(token)) return parseInt(token, 16);
+  if(/^-?\d+$/.test(token)) return parseInt(token, 10);
+  throw new Error(`unknown operand "${token}"`);
+}
+function setReg(name, val){
+  if(!REG_NAMES.includes(name)) throw new Error(`"${name}" is not a register`);
+  state.regs[name] = val|0;
+}
+
+function execOne(){
+  const instr = state.program[state.pc];
+  if(!instr){ state.halted = true; return; }
+  const {op, args, line} = instr;
+  let jumped = false;
+
+  const setFlagsFromDiff = (diff) => {
+    state.flags.ZF = diff === 0;
+    state.flags.SF = diff < 0;
+  };
+
+  switch(op){
+    case 'mov': setReg(args[0], resolveVal(args[1])); break;
+    case 'add': setReg(args[0], resolveVal(args[0]) + resolveVal(args[1])); break;
+    case 'sub': setReg(args[0], resolveVal(args[0]) - resolveVal(args[1])); break;
+    case 'mul': setReg(args[0], resolveVal(args[0]) * resolveVal(args[1])); break;
+    case 'div': {
+      const d = resolveVal(args[1]);
+      if(d===0) throw new Error('division by zero');
+      setReg(args[0], Math.trunc(resolveVal(args[0]) / d));
+      break;
+    }
+    case 'inc': setReg(args[0], resolveVal(args[0]) + 1); break;
+    case 'dec': setReg(args[0], resolveVal(args[0]) - 1); break;
+    case 'and': setReg(args[0], resolveVal(args[0]) & resolveVal(args[1])); break;
+    case 'or':  setReg(args[0], resolveVal(args[0]) | resolveVal(args[1])); break;
+    case 'xor': setReg(args[0], resolveVal(args[0]) ^ resolveVal(args[1])); break;
+    case 'not': setReg(args[0], ~resolveVal(args[0])); break;
+    case 'shl': setReg(args[0], resolveVal(args[0]) << resolveVal(args[1])); break;
+    case 'shr': setReg(args[0], resolveVal(args[0]) >> resolveVal(args[1])); break;
+    case 'cmp': setFlagsFromDiff(resolveVal(args[0]) - resolveVal(args[1])); break;
+    case 'jmp': state.pc = state.labels[args[0]]; jumped = true; break;
+    case 'je': case 'jz':
+      if(state.flags.ZF){ state.pc = state.labels[args[0]]; jumped = true; } break;
+    case 'jne': case 'jnz':
+      if(!state.flags.ZF){ state.pc = state.labels[args[0]]; jumped = true; } break;
+    case 'jg':
+      if(!state.flags.ZF && !state.flags.SF){ state.pc = state.labels[args[0]]; jumped = true; } break;
+    case 'jge':
+      if(!state.flags.SF){ state.pc = state.labels[args[0]]; jumped = true; } break;
+    case 'jl':
+      if(state.flags.SF){ state.pc = state.labels[args[0]]; jumped = true; } break;
+    case 'jle':
+      if(state.flags.SF || state.flags.ZF){ state.pc = state.labels[args[0]]; jumped = true; } break;
+    case 'push': state.stack.push(resolveVal(args[0])); break;
+    case 'pop': {
+      if(state.stack.length===0) throw new Error('stack underflow');
+      setReg(args[0], state.stack.pop());
+      break;
+    }
+    case 'call': {
+      state.stack.push(state.pc + 1);
+      state.pc = state.labels[args[0]];
+      jumped = true;
+      break;
+    }
+    case 'ret': {
+      if(state.stack.length===0) throw new Error('stack underflow (ret with empty stack)');
+      state.pc = state.stack.pop();
+      jumped = true;
+      break;
+    }
+    case 'print': log(String(resolveVal(args[0])), 'ok'); break;
+    case 'printc': log(String.fromCharCode(resolveVal(args[0])), 'ok'); break;
+    case 'nop': break;
+    case 'halt': state.halted = true; break;
+    default: throw new Error(`unknown instruction "${op}" (line ${line})`);
+  }
+  if(!jumped) state.pc += 1;
+  state.steps++;
+  if(state.steps > 200000){
+    throw new Error('step limit exceeded (possible infinite loop) — halted');
+  }
+}
+
+function assembleCurrent(){
+  const {program, labels} = assemble(codeEl.value);
+  // validate jump/call targets up front
+  program.forEach(instr=>{
+    const jumps = ['jmp','je','jz','jne','jnz','jg','jge','jl','jle','call'];
+    if(jumps.includes(instr.op)){
+      if(!(instr.args[0] in labels)){
+        throw new Error(`unknown label "${instr.args[0]}" (line ${instr.line})`);
+      }
+    }
+  });
+  return {program, labels};
+}
+
+function resetMachine(keepCode){
+  try{
+    const {program, labels} = assembleCurrent();
+    state = freshState();
+    state.program = program;
+    state.labels = labels;
+    clearConsole();
+    statusEl.innerHTML = `Assembled <b>${program.length}</b> instruction${program.length===1?'':'s'}. Ready to run.`;
+    highlightLine(program.length ? program[0].line : null);
+    renderRegs();
+  } catch(e){
+    state = freshState();
+    state.halted = true;
+    statusEl.innerHTML = `<span style="color:var(--red)">Assembly error: ${e.message}</span>`;
+    renderRegs();
+    highlightLine(null);
+  }
+}
+
+function stepMachine(){
+  if(!state || !state.program){ resetMachine(); if(!state.program) return; }
+  if(state.halted){ statusEl.innerHTML = 'Program halted. Press Reset to run again.'; return; }
+  try{
+    execOne();
+  } catch(e){
+    state.halted = true;
+    log('error: ' + e.message, 'err');
+    statusEl.innerHTML = `<span style="color:var(--red)">Runtime error: ${e.message}</span>`;
+    renderRegs();
+    return;
+  }
+  renderRegs();
+  if(state.halted){
+    statusEl.innerHTML = 'Program halted.';
+    highlightLine(null);
+  } else {
+    const instr = state.program[state.pc];
+    highlightLine(instr ? instr.line : null);
+    statusEl.innerHTML = `Executing line <b>${instr ? instr.line : '—'}</b> · step ${state.steps}`;
+  }
+}
+
+let runTimer = null;
+function stopRun(){
+  if(runTimer){ clearInterval(runTimer); runTimer = null; }
+  runBtn.textContent = 'Run';
+}
+function runMachine(){
+  if(runTimer){ stopRun(); return; }
+  if(!state || !state.program || state.halted) resetMachine();
+  if(!state.program || state.halted) return;
+  runBtn.textContent = 'Stop';
+  const speed = document.getElementById('speed').value;
+  const delay = Math.max(1, 220 - speed*2);
+  runTimer = setInterval(()=>{
+    if(!state.halted) stepMachine();
+    if(state.halted) stopRun();
+  }, delay);
+}
+
+const runBtn = document.getElementById('runBtn');
+document.getElementById('stepBtn').addEventListener('click', ()=>{ stopRun(); stepMachine(); });
+runBtn.addEventListener('click', runMachine);
+document.getElementById('resetBtn').addEventListener('click', ()=>{ stopRun(); resetMachine(); });
+document.getElementById('examples').addEventListener('change', (e)=>{
+  const key = e.target.value;
+  if(key && EXAMPLES[key]){
+    codeEl.value = EXAMPLES[key];
+    updateGutter();
+    stopRun();
+    resetMachine();
+  }
+});
+
+// init
+codeEl.value = EXAMPLES.sum;
+updateGutter();
+resetMachine();
+</script>
 </body>
 </html>
