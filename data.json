@@ -1,0 +1,343 @@
+{
+ "title": "Untitled Story",
+ "versions": [
+  "0.1",
+  "0.2"
+ ],
+ "entries": [
+  {
+   "id": "1timeline",
+   "section": "timeline",
+   "history": [
+    {
+     "v": "0.1",
+     "title": "The first universe",
+     "body": "The Aetheri and the Observers emerge.",
+     "order": 1,
+     "image": "",
+     "deleted": false
+    }
+   ]
+  },
+  {
+   "id": "2timeline",
+   "section": "timeline",
+   "history": [
+    {
+     "v": "0.1",
+     "title": "Earth and humanity",
+     "body": "Humans with great mental abilities make contact with the Observers.",
+     "order": 2,
+     "image": "",
+     "deleted": false
+    }
+   ]
+  },
+  {
+   "id": "3timeline",
+   "section": "timeline",
+   "history": [
+    {
+     "v": "0.1",
+     "title": "The catastrophe",
+     "body": "Released energy forms an artificial plane and space-time fractures.",
+     "order": 3,
+     "image": "",
+     "deleted": false
+    }
+   ]
+  },
+  {
+   "id": "4timeline",
+   "section": "timeline",
+   "history": [
+    {
+     "v": "0.1",
+     "title": "Aetheri attack",
+     "body": "The Aetheri raid Earth until the Observers raise a barrier.",
+     "order": 4,
+     "image": "",
+     "deleted": false
+    }
+   ]
+  },
+  {
+   "id": "5timeline",
+   "section": "timeline",
+   "history": [
+    {
+     "v": "0.1",
+     "title": "A new civilization",
+     "body": "The Aetheri grow an artificial civilization with a fabricated history.",
+     "order": 5,
+     "image": "",
+     "deleted": false
+    },
+    {
+     "v": "0.2",
+     "title": "A new civilization",
+     "body": "The Aetheri shape a world inside the plane. Its people believe a rewritten history.",
+     "order": 5,
+     "image": "",
+     "deleted": false
+    }
+   ]
+  },
+  {
+   "id": "6timeline",
+   "section": "timeline",
+   "history": [
+    {
+     "v": "0.1",
+     "title": "The invasion",
+     "body": "The AI invade Earth, believing they are returning home.",
+     "order": 6,
+     "image": "",
+     "deleted": false
+    },
+    {
+     "v": "0.2",
+     "title": "The invasion",
+     "body": "Iunu's people invade Earth. Observers give humans powers before they arrive.",
+     "order": 6,
+     "image": "",
+     "deleted": false
+    }
+   ]
+  },
+  {
+   "id": "7timeline",
+   "section": "timeline",
+   "history": [
+    {
+     "v": "0.1",
+     "title": "Iunu is born",
+     "body": "The teacher makes an opening in her soul during the war.",
+     "order": 7,
+     "image": "",
+     "deleted": false
+    }
+   ]
+  },
+  {
+   "id": "8timeline",
+   "section": "timeline",
+   "history": [
+    {
+     "v": "0.1",
+     "title": "Loss of Seny",
+     "body": "Seny dies in the war and Iunu breaks down.",
+     "order": 8,
+     "image": "",
+     "deleted": false
+    },
+    {
+     "v": "0.2",
+     "title": "Loss of Seny",
+     "body": "Iunu attacks a ship, not knowing Seny is inside. She believes Seny is dead.",
+     "order": 8,
+     "image": "",
+     "deleted": false
+    }
+   ]
+  },
+  {
+   "id": "9timeline",
+   "section": "timeline",
+   "history": [
+    {
+     "v": "0.2",
+     "title": "The nest",
+     "body": "As supreme leader, Iunu reaches a nest and learns the monsters are humans.",
+     "order": 9,
+     "image": "",
+     "deleted": false
+    }
+   ]
+  },
+  {
+   "id": "1story",
+   "section": "story",
+   "history": [
+    {
+     "v": "0.1",
+     "title": "Premise",
+     "body": "Iunu lives in a civilization that believes it is humanity. Two sides believe Earth is theirs, but only one knows the truth.",
+     "order": 1,
+     "image": "",
+     "deleted": false
+    }
+   ]
+  },
+  {
+   "id": "2story",
+   "section": "story",
+   "history": [
+    {
+     "v": "0.2",
+     "title": "Glitches",
+     "body": "Iunu sees glitches in the simulated world and fears she has a deadly sickness.",
+     "order": 2,
+     "image": "",
+     "deleted": false
+    }
+   ]
+  },
+  {
+   "id": "1characters",
+   "section": "characters",
+   "history": [
+    {
+     "v": "0.1",
+     "title": "Iunu Heralis",
+     "body": "Cheerful, kind and content. Her name is intended to mean \"The Pillars\".",
+     "order": 1,
+     "image": "",
+     "deleted": false
+    }
+   ]
+  },
+  {
+   "id": "2characters",
+   "section": "characters",
+   "history": [
+    {
+     "v": "0.1",
+     "title": "Senti Cerika (Seny)",
+     "body": "Iunu's best friend, who dreams of living on Earth.",
+     "order": 2,
+     "image": "",
+     "deleted": false
+    },
+    {
+     "v": "0.2",
+     "title": "Senti Cerika (Seny)",
+     "body": "Iunu's best friend. A current human raised among Iunu's people, weak in their power but hard-working.",
+     "order": 2,
+     "image": "",
+     "deleted": false
+    }
+   ]
+  },
+  {
+   "id": "3characters",
+   "section": "characters",
+   "history": [
+    {
+     "v": "0.1",
+     "title": "Sesha Linesha",
+     "body": "A timid friend whom Iunu and Seny protect.",
+     "order": 3,
+     "image": "",
+     "deleted": false
+    }
+   ]
+  },
+  {
+   "id": "4characters",
+   "section": "characters",
+   "history": [
+    {
+     "v": "0.1",
+     "title": "The teacher",
+     "body": "A mysterious, omniscient being who opened a path to Iunu's past lives.",
+     "order": 4,
+     "image": "",
+     "deleted": false
+    }
+   ]
+  },
+  {
+   "id": "1places",
+   "section": "places",
+   "history": [
+    {
+     "v": "0.1",
+     "title": "Earth",
+     "body": "The home of the original humans.",
+     "order": 1,
+     "image": "",
+     "deleted": false
+    },
+    {
+     "v": "0.2",
+     "title": "Earth",
+     "body": "Left in ruins. Humans live in massive nests and only soldiers go outside.",
+     "order": 1,
+     "image": "",
+     "deleted": false
+    }
+   ]
+  },
+  {
+   "id": "2places",
+   "section": "places",
+   "history": [
+    {
+     "v": "0.1",
+     "title": "The artificial plane",
+     "body": "A tiny, unstable universe created by the catastrophe.",
+     "order": 2,
+     "image": "",
+     "deleted": false
+    }
+   ]
+  },
+  {
+   "id": "1history",
+   "section": "history",
+   "history": [
+    {
+     "v": "0.1",
+     "title": "The accepted history",
+     "body": "Humans fought monsters, travelled into space and now live on spaceships.",
+     "order": 1,
+     "image": "",
+     "deleted": false
+    }
+   ]
+  },
+  {
+   "id": "1mythology",
+   "section": "mythology",
+   "history": [
+    {
+     "v": "0.1",
+     "title": "The System",
+     "body": "Creates, destroys and recreates worlds. It is not a moral judge.",
+     "order": 1,
+     "image": "",
+     "deleted": false
+    }
+   ]
+  },
+  {
+   "id": "2mythology",
+   "section": "mythology",
+   "history": [
+    {
+     "v": "0.1",
+     "title": "Aetheri",
+     "body": "Non-physical beings on the plane above the physical one.",
+     "order": 2,
+     "image": "",
+     "deleted": false
+    }
+   ]
+  },
+  {
+   "id": "3mythology",
+   "section": "mythology",
+   "history": [
+    {
+     "v": "0.1",
+     "title": "Observers",
+     "body": "Beings between the physical and non-physical who keep a balance of power.",
+     "order": 3,
+     "image": "",
+     "deleted": false
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,147 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Story archive</title>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;700&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0f6;--card:#fff;--ink:#1c2340;--mute:#5d6480;--line:#c9cde0;--a:#0f6f7d;--b:#a8326a;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#141a30;--card:#1e2542;--ink:#e8eaf6;--mute:#a3a9c8;--line:#3a4268;--a:#63c7d4;--b:#f08bbb;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 'Instrument Sans',sans-serif}
+main,header{max-width:780px;margin:auto;padding:20px}h1,h2{font-family:Spectral,serif;line-height:1.2;margin:.3em 0}h1{font-size:2.4rem;text-shadow:2px 0 var(--b),-2px 0 var(--a)}
+nav,.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,select,input,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:6px 10px}
+button{cursor:pointer}button[aria-current=true]{background:var(--ink);color:var(--bg)}textarea,.wide{width:100%}textarea{min-height:140px}
+article{padding:18px 0;border-bottom:1px solid var(--line)}p{white-space:pre-wrap;margin:.4em 0}
+.pic{width:140px;height:170px;float:right;margin:0 0 10px 16px;object-fit:cover;border:1px dashed var(--line);display:grid;place-items:center;color:var(--mute);font-size:.85rem}
+article::after{content:"";display:block;clear:both}
+.tl article{border-left:2px solid var(--a);border-bottom:0;padding-left:22px;position:relative}.tl article::before{content:"";position:absolute;left:-7px;top:30px;width:12px;height:12px;border-radius:50%;background:var(--a)}
+ins{color:var(--a);text-decoration:none;background:color-mix(in srgb,var(--a) 15%,transparent)}del{color:var(--b)}.tag{color:var(--mute)}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);width:min(560px,94vw)}label{display:block;margin:10px 0}
+</style>
+<header><h1 id="title">Loading</h1><nav id="nav"></nav></header>
+<main><div class="row" id="tools"></div><div id="list"></div></main><dialog id="dlg"></dialog>
+<script>
+const SECTIONS={timeline:'Timeline',story:'Story',characters:'Characters',places:'Places',history:'History notes',mythology:'Mythology notes'};
+const $=id=>document.getElementById(id);
+const el=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids.filter(Boolean));return n};
+const cmp=(a,b)=>a.localeCompare(b,undefined,{numeric:true});
+let data,sec='timeline',from='',to='',admin=null;
+
+const snap=(e,v)=>{const h=e.history.filter(x=>cmp(x.v,v)<=0).sort((a,b)=>cmp(a.v,b.v)).pop();return h&&!h.deleted?h:null};
+
+function diff(a,b){
+  const x=a.split(/(\s+)/),y=b.split(/(\s+)/),t=Array.from({length:x.length+1},()=>Array(y.length+1).fill(0));
+  for(let i=x.length-1;i>=0;i--)for(let j=y.length-1;j>=0;j--)t[i][j]=x[i]===y[j]?t[i+1][j+1]+1:Math.max(t[i+1][j],t[i][j+1]);
+  const out=el('p');let i=0,j=0;
+  while(i<x.length||j<y.length){
+    if(x[i]===y[j]){out.append(x[i]);i++;j++}
+    else if(j>=y.length||(i<x.length&&t[i+1][j]>=t[i][j+1]))out.append(el('del',{textContent:x[i++]}));
+    else out.append(el('ins',{textContent:y[j++]}));
+  }
+  return out;
+}
+
+function picture(s){
+  if(sec!=='characters'&&sec!=='places')return null;
+  return s.image?el('img',{className:'pic',src:s.image,alt:s.title}):el('div',{className:'pic',textContent:'No image yet'});
+}
+
+function select(label,value,blank,set){
+  const s=el('select',{onchange:()=>{set(s.value);render()}});
+  if(blank)s.append(el('option',{value:'',textContent:blank}));
+  data.versions.forEach(v=>s.append(el('option',{value:v,textContent:v})));
+  s.value=value;return el('span',{},label+' ',s);
+}
+
+function render(){
+  $('title').textContent=document.title=data.title;
+  $('nav').replaceChildren(...Object.entries(SECTIONS).map(([k,n])=>{const b=el('button',{textContent:n,onclick:()=>{sec=k;render()}});b.setAttribute('aria-current',k===sec);return b}),
+    el('button',{textContent:admin?'Sign out':'Admin',onclick:admin?()=>{admin=null;sessionStorage.clear();render()}:login}));
+  if(from&&cmp(from,to)>0)[from,to]=[to,from];
+  $('tools').replaceChildren(
+    select('Compare from',from,'no comparison',v=>from=v),select('to patch',to,null,v=>to=v),
+    ...(admin?[el('button',{textContent:'Add entry',onclick:()=>edit()}),el('button',{textContent:'New patch',onclick:newPatch}),el('button',{textContent:'Rename story',onclick:rename})]:[]));
+  const items=data.entries.filter(e=>e.section===sec).map(e=>({e,old:from?snap(e,from):null,s:snap(e,to)}))
+    .filter(({old,s})=>from?JSON.stringify(old&&[old.title,old.body,old.order,old.image])!==JSON.stringify(s&&[s.title,s.body,s.order,s.image]):s)
+    .sort((a,b)=>((a.s||a.old).order||0)-((b.s||b.old).order||0));
+  $('list').className=sec==='timeline'?'tl':'';
+  $('list').replaceChildren(...items.map(({e,old,s})=>{
+    const c=s||old,state=!from?'':!old?'Added':!s?'Removed':'Changed';
+    return el('article',{},picture(c),el('h2',{textContent:c.title}),
+      state&&el('div',{className:'tag',textContent:state+(old&&s&&old.title!==s.title?', was "'+old.title+'"':'')+(old&&s&&old.image!==s.image?', new image':'')+(old&&s&&old.order!==s.order?', moved':'')}),
+      from?diff(old?.body||'',s?.body||''):el('p',{textContent:c.body}),
+      admin&&s&&el('button',{textContent:'Edit',onclick:()=>edit(e)}));
+  }));
+  if(!items.length)$('list').append(el('p',{textContent:from?'No changes in this section between these patches.':'Nothing here yet.'}));
+}
+
+function form(heading,fields,onSave){
+  const d=$('dlg'),err=el('p',{className:'tag'});
+  const save=el('button',{textContent:'Save',onclick:async()=>{save.disabled=true;err.textContent='Saving…';try{await onSave();d.close();render()}catch(x){err.textContent=x.message;save.disabled=false}}});
+  d.replaceChildren(el('h2',{textContent:heading}),...fields,el('div',{className:'row'},save,el('button',{textContent:'Cancel',onclick:()=>d.close()})),err);
+  d.showModal();
+}
+const field=(label,props,tag='input')=>{const i=el(tag,{className:'wide',...props});return[el('label',{},label,i),i]};
+
+async function gh(path,opts={}){
+  const r=await fetch(`https://api.github.com/repos/${admin.repo}/contents/${path}${opts.method?'':'?ref='+admin.branch+'&t='+Date.now()}`,
+    {...opts,headers:{Authorization:'Bearer '+admin.token,Accept:'application/vnd.github+json'}});
+  if(!r.ok)throw Error(r.status===409||r.status===422?'Someone else saved first. Sign in again, then redo your edit.':'GitHub refused the request ('+r.status+'). Check the repo, branch and token.');
+  return r.json();
+}
+const b64=bytes=>{let s='';bytes.forEach(c=>s+=String.fromCharCode(c));return btoa(s)};
+
+async function connect(a){
+  admin=a;
+  try{const f=await gh('data.json');
+    data=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(f.content.replace(/\n/g,'')),c=>c.charCodeAt(0))));
+    admin.sha=f.sha;sessionStorage.admin=JSON.stringify(a);to=data.versions.at(-1);
+  }catch(x){admin=null;throw x}
+}
+
+function login(){
+  const [l1,repo]=field('Repository (owner/name)',{value:location.hostname.endsWith('.github.io')?location.hostname.split('.')[0]+'/'+location.pathname.split('/')[1]:''});
+  const [l2,branch]=field('Branch',{value:'main'});
+  const [l3,token]=field('Fine-grained token (Contents: read and write)',{type:'password'});
+  form('Admin sign in',[l1,l2,l3],()=>connect({repo:repo.value.trim(),branch:branch.value.trim(),token:token.value.trim()}));
+}
+
+async function publish(change){
+  const next=structuredClone(data);change(next);
+  const r=await gh('data.json',{method:'PUT',body:JSON.stringify({message:'Update story data',branch:admin.branch,sha:admin.sha,content:b64(new TextEncoder().encode(JSON.stringify(next,null,1)))})});
+  admin.sha=r.content.sha;data=next;
+}
+
+function newPatch(){
+  const [l,i]=field('Patch number, higher than '+data.versions.at(-1),{});
+  form('New patch',[l],async()=>{const v=i.value.trim();if(!/^\d+(\.\d+)+$/.test(v)||cmp(v,data.versions.at(-1))<=0)throw Error('Enter a higher number, such as 0.3.');await publish(d=>d.versions.push(v));from='';to=v});
+}
+function rename(){const [l,i]=field('Story name',{value:data.title});form('Rename story',[l],()=>publish(d=>d.title=i.value.trim()||d.title))}
+
+function edit(e){
+  const v=data.versions.at(-1),s=e?snap(e,v):{};
+  if(e&&!s)return;
+  const [l1,title]=field('Title',{value:s.title||''});
+  const [l2,body]=field('Text',{value:s.body||''},'textarea');
+  const [l3,order]=field('Position (lower comes first)',{type:'number',step:'any',value:s.order??data.entries.filter(x=>x.section===sec).length+1});
+  const [l4,file]=field('Image (under 1 MB)',{type:'file',accept:'image/png,image/jpeg,image/webp,image/gif'});
+  const [l5,gone]=field('Remove from this patch onward',{type:'checkbox',className:''});
+  const pic=sec==='characters'||sec==='places';
+  form((e?'Edit':'Add')+' in patch '+v,[l1,l2,l3,pic&&l4,e&&l5].filter(Boolean),async()=>{
+    if(!title.value.trim())throw Error('Add a title.');
+    let image=s.image||'';
+    const f=file.files[0];
+    if(f){if(f.size>1e6)throw Error('Pick an image under 1 MB.');
+      image='images/'+Date.now()+'.'+f.name.split('.').pop().toLowerCase();
+      await gh(image,{method:'PUT',body:JSON.stringify({message:'Add image',branch:admin.branch,content:b64(new Uint8Array(await f.arrayBuffer()))})})}
+    const rec={v,title:title.value.trim(),body:body.value,order:Number(order.value),image,deleted:gone.checked};
+    await publish(d=>{let t=e&&d.entries.find(x=>x.id===e.id);if(!t){t={id:String(Date.now()),section:sec,history:[]};d.entries.push(t)}
+      t.history=t.history.filter(x=>x.v!==v).concat(rec)});
+  });
+}
+
+(async()=>{
+  try{
+    if(sessionStorage.admin)await connect(JSON.parse(sessionStorage.admin)).catch(()=>sessionStorage.clear());
+    if(!admin){data=await(await fetch('data.json',{cache:'no-store'})).json();to=data.versions.at(-1)}
+    render();
+  }catch{$('title').textContent='Could not load data.json. Serve this folder over HTTP or GitHub Pages.'}
+})();
+</script></html>
