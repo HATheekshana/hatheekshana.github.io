@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Story archive</title>
-<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;700&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Exo+2:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#eef0f6;--card:#fff;--ink:#1c2340;--mute:#5d6480;--line:#c9cde0;--a:#0f6f7d;--b:#a8326a;color-scheme:light}
 @media(prefers-color-scheme:dark){:root{--bg:#141a30;--card:#1e2542;--ink:#e8eaf6;--mute:#a3a9c8;--line:#3a4268;--a:#63c7d4;--b:#f08bbb;color-scheme:dark}}
@@ -14,6 +14,18 @@ article::after{content:"";display:block;clear:both}
 .tl article{border-left:2px solid var(--a);border-bottom:0;padding-left:22px;position:relative}.tl article::before{content:"";position:absolute;left:-7px;top:30px;width:12px;height:12px;border-radius:50%;background:var(--a)}
 ins{color:var(--a);text-decoration:none;background:color-mix(in srgb,var(--a) 15%,transparent)}del{color:var(--b)}.tag{color:var(--mute)}
 dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);width:min(560px,94vw)}label{display:block;margin:10px 0}
+
+:root{--bg:#050818;--card:rgba(20,30,66,.72);--ink:#e6f6ff;--mute:#8fa6c9;--line:rgba(99,220,255,.3);--a:#4fe3ff;--b:#ff5fc4;color-scheme:dark}
+body{font-family:'Exo 2',sans-serif;min-height:100vh}h1,h2{font-family:Orbitron,sans-serif}
+#bg{position:fixed;inset:0;z-index:-1}
+main,header{position:relative;perspective:900px}
+article{background:var(--card);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:4px 18px;padding:18px 22px;margin:16px 0;transition:transform .15s,box-shadow .15s}
+article:hover{box-shadow:0 0 24px var(--line)}
+.tl article{border-left:3px solid var(--a);margin-left:14px}.tl article::before{left:-20px;box-shadow:0 0 14px var(--a)}
+button{clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}button:hover{border-color:var(--a)}
+button[aria-current=true]{background:var(--a);color:var(--bg)}
+h1{animation:glitch 6s infinite}@keyframes glitch{94%{transform:none}95%{transform:translateX(4px) skewX(-8deg)}96%{transform:translateX(-3px)}97%{transform:none}}
+@media(prefers-reduced-motion:reduce){h1{animation:none}article{transition:none}}
 </style>
 <header><h1 id="title">Loading</h1><nav id="nav"></nav></header>
 <main><div class="row" id="tools"></div><div id="list"></div></main><dialog id="dlg"></dialog>
@@ -144,4 +156,39 @@ function edit(e){
     render();
   }catch{$('title').textContent='Could not load data.json. Serve this folder over HTTP or GitHub Pages.'}
 })();
-</script></html>
+</script>
+<canvas id="bg" aria-hidden="true"></canvas>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(()=>{
+  if(!window.THREE)return;
+  let r;try{r=new THREE.WebGLRenderer({canvas:document.getElementById('bg'),antialias:true,alpha:true})}catch{return}
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(60,1,.1,200);cam.position.z=14;
+  const wire=(g,color,opacity)=>new THREE.LineSegments(new THREE.WireframeGeometry(g),new THREE.LineBasicMaterial({color,transparent:true,opacity}));
+  const real=wire(new THREE.IcosahedronGeometry(4,2),0x4fe3ff,.3),fake=wire(new THREE.IcosahedronGeometry(2,1),0xff5fc4,.45);
+  const ring=wire(new THREE.TorusGeometry(6.5,.05,3,120),0x8a7dff,.5);ring.rotation.x=1.25;
+  const pts=[];for(let i=0;i<4500;i++)pts.push((Math.random()-.5)*60);
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));
+  const stars=new THREE.Points(g,new THREE.PointsMaterial({color:0xbfe9ff,size:.06}));
+  scene.add(real,fake,ring,stars);
+  let mx=0,my=0;
+  const draw=()=>r.render(scene,cam);
+  const size=()=>{r.setPixelRatio(Math.min(devicePixelRatio,2));r.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();
+    const x=innerWidth>900?7:2;real.position.x=ring.position.x=x;fake.position.x=-x;fake.position.y=-3;draw()};
+  const c=document.getElementById('bg');c.style.width='100%';c.style.height='100%';
+  addEventListener('resize',size);size();
+  if(still)return;
+  addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+  r.setAnimationLoop(t=>{
+    real.rotation.y=t*.00012;real.rotation.x=t*.00005;fake.rotation.y=-t*.0003;ring.rotation.z=t*.0001;stars.rotation.y=t*.00001;
+    fake.scale.setScalar(t%5000<150?1.25:1);
+    cam.position.x+=(mx*3-cam.position.x)*.04;cam.position.y+=(-my*3-cam.position.y)*.04+(scrollY*-.0001);cam.lookAt(0,0,0);draw();
+  });
+  const list=document.getElementById('list');
+  list.addEventListener('pointermove',e=>{const a=e.target.closest('article');if(!a||e.pointerType!=='mouse')return;const b=a.getBoundingClientRect();
+    a.style.transform=`rotateY(${((e.clientX-b.left)/b.width-.5)*5}deg) rotateX(${(.5-(e.clientY-b.top)/b.height)*5}deg)`});
+  list.addEventListener('pointerout',e=>{const a=e.target.closest('article');if(a&&!a.contains(e.relatedTarget))a.style.transform=''});
+})();
+</script>
+</html>
