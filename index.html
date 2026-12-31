@@ -219,7 +219,7 @@ function edit(e){
     if(sessionStorage.admin)await connect(JSON.parse(sessionStorage.admin)).catch(()=>sessionStorage.clear());
     if(!admin){data=await(await fetch('data.json',{cache:'no-store'})).json();to=data.versions.at(-1)}
     render();window.ready();
-  }catch{window.ready();$('title').textContent='Could not load data.json. Serve this folder over HTTP or GitHub Pages.'}
+  }catch(x){console.error(x);window.ready();$('title').textContent='Something went wrong';$('head').textContent=x.message}
 })();
 </script>
 <script>
@@ -227,7 +227,7 @@ const COL={timeline:'#c9d1e8',story:'#f6a25f',characters:'#6fb4ff',places:'#6fe0
 let N=[],L=[],view={x:0,y:0,k:1},pick=null,off=new Set(),drag=null,iso=false;
 const cv=$('graph'),cx=cv.getContext('2d');
 function drawGraph(){
-  N=data.entries.map(e=>({e,s:snap(e,to)})).filter(o=>o.s&&!off.has(o.e.section)).map((o,i)=>({id:o.e.id,sec:o.e.section,title:o.s.title,body:o.s.body,x:Math.cos(i*2.4)*(20+i*6),y:Math.sin(i*2.4)*(20+i*6)}));
+  N=data.entries.map(e=>({e,s:snap(e,to)})).filter(o=>o.s&&!off.has(o.e.section)).map((o,i)=>({e:o.e,id:o.e.id,sec:o.e.section,title:o.s.title,body:o.s.body,x:Math.cos(i*2.4)*(20+i*6),y:Math.sin(i*2.4)*(20+i*6)}));
   const names=n=>[n.title,...(n.sec==='characters'?[n.title.split(' ')[0],(n.title.match(/\((.+)\)/)||[])[1]]:[])].filter(x=>x&&x.length>3&&x!=='The');
   const has=(a,b)=>names(b).some(w=>a.body.toLowerCase().includes(w.toLowerCase()));
   L=[];N.forEach((a,i)=>N.slice(i+1).forEach(b=>{if(has(a,b)||has(b,a))L.push([a,b])}));
@@ -237,7 +237,7 @@ function drawGraph(){
     N.forEach(n=>{n.x*=.99;n.y*=.99});
   }
   $('layers').replaceChildren(...Object.keys(COL).map(k=>{const b=el('button',{textContent:SECTIONS[k],onclick:()=>{off.has(k)?off.delete(k):off.add(k);drawGraph()}});b.style.color=COL[k];b.setAttribute('aria-pressed',!off.has(k));return b}));
-  select(N.find(n=>n.id===pick?.id)||null);
+  pickNode(N.find(n=>n.id===pick?.id)||null);
 }
 function paint(){
   const w=cv.clientWidth,h=cv.clientHeight,d=devicePixelRatio;cv.width=w*d;cv.height=h*d;cx.setTransform(d,0,0,d,0,0);
@@ -250,16 +250,16 @@ function paint(){
 }
 const links=n=>L.filter(l=>l.includes(n)).map(([a,b])=>a===n?b:a);
 const mentions=(a,b)=>{const c=(x,y)=>x.body.toLowerCase().split(y.title.split(' ')[0].toLowerCase()).length-1;return Math.max(1,c(a,b)+c(b,a))};
-function select(n){
+function pickNode(n){
   if(n!==pick)iso=false;pick=n;const p=$('info');p.hidden=!n;$('tip').hidden=true;
   if(n){
     const l=links(n),img=snap(n.e,to).image,av=el(img?'img':'div',{className:'av'});if(img)av.src=img;av.style.borderColor=av.style.background=COL[n.sec];
     const groups=Object.keys(COL).map(k=>{const g=l.filter(m=>m.sec===k).sort((a,b)=>mentions(n,b)-mentions(n,a));if(!g.length)return null;
-      return el('details',{open:true},el('summary',{textContent:SECTIONS[k]+' '+g.length}),...g.map(m=>el('button',{className:'link',onclick:()=>{select(m);center()}},el('span',{textContent:m.title}),el('span',{textContent:mentions(n,m)}))))}).filter(Boolean);
-    p.replaceChildren(el('div',{className:'top'},av,el('div',{},el('h3',{textContent:n.title}),el('span',{textContent:SECTIONS[n.sec]+', '+l.length+' connections'})),el('button',{className:'x',textContent:'✕',ariaLabel:'Close',onclick:()=>select(null)})),
+      return el('details',{open:true},el('summary',{textContent:SECTIONS[k]+' '+g.length}),...g.map(m=>el('button',{className:'link',onclick:()=>{pickNode(m);center()}},el('span',{textContent:m.title}),el('span',{textContent:mentions(n,m)}))))}).filter(Boolean);
+    p.replaceChildren(el('div',{className:'top'},av,el('div',{},el('h3',{textContent:n.title}),el('span',{textContent:SECTIONS[n.sec]+', '+l.length+' connections'})),el('button',{className:'x',textContent:'✕',ariaLabel:'Close',onclick:()=>pickNode(null)})),
       el('p',{textContent:n.body.length>220?n.body.slice(0,220)+'…':n.body}),
       el('button',{className:'open',textContent:'Open page',onclick:()=>{const c=snap(n.e,to),old=sec;sec=n.sec;details(c);sec=old}}),
-      el('div',{className:'row'},el('button',{textContent:iso?'Show all':'Isolate',onclick:()=>{iso=!iso;select(n)}}),el('button',{textContent:'Center',onclick:center})),...groups);
+      el('div',{className:'row'},el('button',{textContent:iso?'Show all':'Isolate',onclick:()=>{iso=!iso;pickNode(n)}}),el('button',{textContent:'Center',onclick:center})),...groups);
     p.scrollTop=0;
   }
   paint();
@@ -271,9 +271,9 @@ cv.onpointermove=e=>{const t=$('tip');
   if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>3)drag.moved=true;if(drag.moved){t.hidden=true;view.x+=dx;view.y+=dy;drag.x=e.clientX;drag.y=e.clientY;paint()}return}
   const n=hit(e);t.hidden=!n||n===pick;cv.style.cursor=n?'pointer':'grab';
   if(n){t.replaceChildren(el('b',{textContent:n.title}),el('div',{textContent:n.body.slice(0,100)+'…'}),el('small',{textContent:'Click for details, right-click to isolate'}));const r=$('gwrap').getBoundingClientRect();t.style.left=Math.min(e.clientX-r.left+14,r.width-270)+'px';t.style.top=e.clientY-r.top+14+'px'}};
-cv.onpointerup=e=>{if(drag&&!drag.moved)select(hit(e));drag=null};
+cv.onpointerup=e=>{if(drag&&!drag.moved)pickNode(hit(e));drag=null};
 cv.onpointerleave=()=>$('tip').hidden=true;
-cv.oncontextmenu=e=>{e.preventDefault();const n=hit(e);if(n){select(n);iso=true;select(n)}};
+cv.oncontextmenu=e=>{e.preventDefault();const n=hit(e);if(n){pickNode(n);iso=true;pickNode(n)}};
 cv.onpointercancel=()=>drag=null;
 cv.addEventListener('wheel',e=>{e.preventDefault();view.k=Math.min(3,Math.max(.3,view.k*(e.deltaY<0?1.12:.89)));paint()},{passive:false});
 $('q').oninput=paint;addEventListener('resize',()=>{if(sec==='graph')paint()});
