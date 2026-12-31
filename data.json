@@ -12,7 +12,7 @@
     {
      "v": "0.1",
      "title": "The first universe",
-     "body": "The Aetheri and the Observers emerge.",
+     "body": "The first universe comes into existence. Before it reaches its end, the Aetheri and the Observers emerge.\n\nThe Aetheri emerge as non-physical beings on the plane immediately above the physical plane. The Observers exist between physical and non-physical planes.\n\nThe Aetheri can observe the human realm but cannot perceive the Observers.",
      "order": 1,
      "image": "",
      "deleted": false
@@ -26,7 +26,7 @@
     {
      "v": "0.1",
      "title": "Earth and humanity",
-     "body": "Humans with great mental abilities make contact with the Observers.",
+     "body": "Earth comes into existence. Life develops in a way broadly similar to real-world evolution, and humans eventually emerge.\n\nHumans with extraordinary mental capabilities establish contact with the Observers and exchange ideas and knowledge.",
      "order": 2,
      "image": "",
      "deleted": false
@@ -40,7 +40,15 @@
     {
      "v": "0.1",
      "title": "The catastrophe",
-     "body": "Released energy forms an artificial plane and space-time fractures.",
+     "body": "The exchange and relationship lead to a catastrophic event and enormous destruction.\n\nThe catastrophe releases a huge amount of energy. That energy takes shape as a false or artificial plane: a tiny, unstable universe within the human realm, neither fully physical nor fully non-physical, but closer to the non-physical side.\n\nThe Observers cannot perceive this artificial plane, while the Aetheri can.\n\nThe catastrophe also creates fractures or holes in space and time and severs the connection between the physical realm and the Observers.\n\nMost of the people capable of preserving and using humanity's advanced mental knowledge are lost. The knowledge is therefore no longer meaningfully preserved or usable by the surviving civilization.",
+     "order": 3,
+     "image": "",
+     "deleted": false
+    },
+    {
+     "v": "0.2",
+     "title": "The catastrophe",
+     "body": "The exchange and relationship lead to a catastrophic event and enormous destruction.\n\nThe catastrophe releases a huge amount of energy. That energy takes shape as a false or artificial plane: a tiny, unstable universe within the human realm, neither fully physical nor fully non-physical, but closer to the non-physical side.\n\nThe Observers cannot see the realm of Iunu's people, while the Aetheri can.\n\nThe catastrophe also creates fractures or holes in space and time and severs the connection between the physical realm and the Observers.\n\nMost of the people capable of preserving and using humanity's advanced mental knowledge are lost. The knowledge is therefore no longer meaningfully preserved or usable by the surviving civilization.\n\nThe destruction causes part of the human realm to break into that realm.",
      "order": 3,
      "image": "",
      "deleted": false
@@ -53,8 +61,16 @@
    "history": [
     {
      "v": "0.1",
-     "title": "Aetheri attack",
-     "body": "The Aetheri raid Earth until the Observers raise a barrier.",
+     "title": "Aetheri attack and barrier",
+     "body": "With the Observers' connection severed, the Aetheri begin raiding Earth.\n\nThe Observers eventually stabilize their connection again. However, their governing system already imposes restrictions against direct interference with lower-level beings.\n\nThe Observers cannot heal the space-time holes. As an apology for the catastrophe and its consequences, they establish a barrier around Earth so the Aetheri cannot directly interfere with it.\n\nAfter the connection is restored, the Aetheri can sense the Observers' presence as energy only. They cannot see their forms or identify individual Observers.",
+     "order": 4,
+     "image": "",
+     "deleted": false
+    },
+    {
+     "v": "0.2",
+     "title": "Aetheri attack and barrier",
+     "body": "With the Observers' connection severed, the Aetheri begin raiding Earth.\n\nThe Observers eventually stabilize their connection again. However, their governing system already imposes restrictions against direct interference with lower-level beings.\n\nThe Observers cannot heal the space-time holes. As an apology, they establish a barrier around Earth so the Aetheri cannot directly interfere. The barrier covers only the human realm.\n\nAfter the connection is restored, the Aetheri can sense the Observers' presence as energy only. They cannot see their forms or identify individual Observers.",
      "order": 4,
      "image": "",
      "deleted": false
@@ -68,7 +84,7 @@
     {
      "v": "0.1",
      "title": "A new civilization",
-     "body": "The Aetheri grow an artificial civilization with a fabricated history.",
+     "body": "The Aetheri discover the catastrophe-created artificial plane. It is small, unstable, and has limited space.\n\nThey accelerate the development of life and civilization inside it, following a path resembling Earth's history.\n\nThey construct a fabricated history based on the original human past, but change its final part: the artificial civilization believes humans fought monsters, eventually travelled into space, and now live aboard spaceships.\n\nThe artificial beings believe this history and do not know they are artificial. They identify the original humans as monsters.",
      "order": 5,
      "image": "",
      "deleted": false
@@ -76,7 +92,7 @@
     {
      "v": "0.2",
      "title": "A new civilization",
-     "body": "The Aetheri shape a world inside the plane. Its people believe a rewritten history.",
+     "body": "The Aetheri discover the catastrophe-created artificial plane. It is small, unstable, and has limited space.\n\nThey shape that world and accelerate life and civilization inside it, following a path resembling Earth's history.\n\nThey construct a fabricated history based on the original human past, but change its final part: the simulated civilization believes humans fought monsters, eventually travelled into space, and now live aboard spaceships.\n\nThe people believe this history and identify the current humans as monsters. Old memories still lie beneath the rewritten past.",
      "order": 5,
      "image": "",
      "deleted": false
@@ -90,7 +106,7 @@
     {
      "v": "0.1",
      "title": "The invasion",
-     "body": "The AI invade Earth, believing they are returning home.",
+     "body": "The original humans are biological beings. Their strength comes from technological development and potential rather than being inherently divine or supernatural.\n\nThe AI civilization eventually develops to the point where it invades Earth.\n\nThe AI believe they are humans returning to their ancestral home. They are acting on their fabricated history, not knowingly invading another species' homeland.\n\nThe invasion causes enormous destruction. Human technology is advanced, but it is nowhere near the AI civilization's level.\n\nThe war continues for years. Not every part of Earth is a battlefield; civilians living away from front lines can continue relatively ordinary lives, although the war may still affect them indirectly.\n\nTo make the conflict less one-sided, the Observers appear before humans, who do not know who they are, and offer powers through trials.\n\nThe exact method by which the AI reach or enter Earth is intentionally a placeholder and has not yet been decided.",
      "order": 6,
      "image": "",
      "deleted": false
@@ -98,7 +114,7 @@
     {
      "v": "0.2",
      "title": "The invasion",
-     "body": "Iunu's people invade Earth. Observers give humans powers before they arrive.",
+     "body": "Current humans are biological. Their strength comes from their bodies and technological development.\n\nIunu's civilization eventually invades Earth.\n\nThe invaders believe they are humans returning to their ancestral home.\n\nThe Aetheri's destruction and the war have left Earth in ruins. Human technology is advanced but far behind the invaders' power.\n\nThe war continues for years. Humans live in massive nests; only soldiers go outside.\n\nObserver powers change humans' appearance when they fight, so the invaders see non-human forms.\n\nThe exact method by which the invaders reach Earth is still undecided.",
      "order": 6,
      "image": "",
      "deleted": false
@@ -112,7 +128,15 @@
     {
      "v": "0.1",
      "title": "Iunu is born",
-     "body": "The teacher makes an opening in her soul during the war.",
+     "body": "Iunu is born during the years-long AI–human war, after the teacher makes the opening in her soul.\n\nAlthough the war is ongoing, Iunu grows up relatively happily because her civilian life is away from the front lines. The war does not dominate every person's daily experience.\n\nThe opening chapters are intended to show Iunu's cheerful personality, her relationships with Seny and Sesha, and her habit of helping people.\n\nAn early scene may show Iunu saving a little girl and helping the surrounding community.\n\nA classroom history lesson can later introduce the artificial civilization's accepted history. The opening should establish everyday life before relying on extensive exposition.\n\nA possible opening has Iunu returning from a mission, looking around the environment, and returning to headquarters. The exact chapter sequence is not finalized.",
+     "order": 7,
+     "image": "",
+     "deleted": false
+    },
+    {
+     "v": "0.2",
+     "title": "Iunu is born",
+     "body": "Iunu is born during the years-long war between her people and humans, after the teacher makes the opening in her soul.\n\nAlthough the war is ongoing, Iunu grows up relatively happily because her civilian life is away from the front lines. The war does not dominate every person's daily experience.\n\nThe opening chapters are intended to show Iunu's cheerful personality, her relationships with Seny and Sesha, and her habit of helping people.\n\nAn early scene may show Iunu saving a little girl and helping the surrounding community.\n\nA classroom history lesson can later introduce the simulated civilization's accepted history. The opening should establish everyday life before relying on extensive exposition.\n\nA possible opening has Iunu returning from a mission, looking around the environment, and returning to headquarters. The exact chapter sequence is not finalized.",
      "order": 7,
      "image": "",
      "deleted": false
@@ -124,17 +148,9 @@
    "section": "timeline",
    "history": [
     {
-     "v": "0.1",
-     "title": "Loss of Seny",
-     "body": "Seny dies in the war and Iunu breaks down.",
-     "order": 8,
-     "image": "",
-     "deleted": false
-    },
-    {
      "v": "0.2",
-     "title": "Loss of Seny",
-     "body": "Iunu attacks a ship, not knowing Seny is inside. She believes Seny is dead.",
+     "title": "Glitches and the sickness",
+     "body": "A sickness caused by extreme cold affects the mind. Patients see glitches, such as a glass on a table vanishing and returning. The glitches release excess power, and patients die.\n\nIunu's glitches come from her spirit, not this sickness, but the symptoms look alike and she cannot describe them properly.\n\nA doctor jokes: \"Maybe you are tired, so take these medicines. Who knows, it could be That Case.\"\n\nIunu searches for it, believes she is in its first phase, and hides it.\n\nBelieving she has little time, she takes bigger risks and rises faster.\n\nSeny notices and searches for a cure, which may lead her to the truth.\n\nPast patients died because they were physically weak, their sickness made it worse, and seeing the real collide with the fake was too much for them.",
      "order": 8,
      "image": "",
      "deleted": false
@@ -146,10 +162,112 @@
    "section": "timeline",
    "history": [
     {
+     "v": "0.1",
+     "title": "Loss of Seny",
+     "body": "Sesha dies first. Seny supports Iunu after that loss.\n\nSeny later dies during the war. Iunu experiences an intense breakdown involving grief, guilt, anger, and resentment.\n\nShe blames humans/monsters for the war and for taking the people she loves.\n\nHer relationships deteriorate, and she becomes increasingly aggressive and cruel.",
+     "order": 9,
+     "image": "",
+     "deleted": false
+    },
+    {
+     "v": "0.2",
+     "title": "Loss of Seny",
+     "body": "Sesha dies first. Seny supports Iunu after that loss.\n\nIunu attacks a spaceship without knowing Seny and her parents are inside. Seny is seriously injured, and her parents carry her to a nest.\n\nIunu later finds Seny missing, then finds something important of Seny's in the destroyed ship among burned bodies. She does not know her own attack did this.\n\nShe breaks down with grief, guilt, anger and resentment, blames the 'monsters', and becomes increasingly aggressive and cruel.",
+     "order": 9,
+     "image": "",
+     "deleted": false
+    }
+   ]
+  },
+  {
+   "id": "10timeline",
+   "section": "timeline",
+   "history": [
+    {
+     "v": "0.1",
+     "title": "Past lives surface",
+     "body": "Iunu's emotional instability makes the opening in her soul more active, allowing previous incarnations to influence her more strongly.\n\nAs she faces different enemies and situations, different previous incarnations surface and affect how she behaves and fights.\n\nHer behaviour changes repeatedly according to which incarnation is influencing her.\n\nOne particularly aggressive incarnation becomes dominant. During this period, Iunu commits the atrocity involving creatures created through an Observer's authority: she kills the creatures and forces a human who loved them, such as their caretaker, to eat their flesh.\n\nThe target of this psychological cruelty is the human, not the Observer. Iunu's motivation includes hatred and a desire to punish humans for what she believes they did to Seny.\n\nThe previous incarnation's influence does not erase the consequences of Iunu's actions or automatically excuse them.",
+     "order": 10,
+     "image": "",
+     "deleted": false
+    }
+   ]
+  },
+  {
+   "id": "11timeline",
+   "section": "timeline",
+   "history": [
+    {
+     "v": "0.1",
+     "title": "Supreme leader",
+     "body": "Iunu later becomes a leader.\n\nShe hides her mental suffering because she believes leaders must remain strong and composed for those depending on them.",
+     "order": 11,
+     "image": "",
+     "deleted": false
+    },
+    {
+     "v": "0.2",
+     "title": "Supreme leader",
+     "body": "Iunu becomes supreme leader.\n\nShe hides her mental suffering because she believes leaders must remain strong and composed for those depending on them.",
+     "order": 11,
+     "image": "",
+     "deleted": false
+    }
+   ]
+  },
+  {
+   "id": "12timeline",
+   "section": "timeline",
+   "history": [
+    {
+     "v": "0.1",
+     "title": "The nest",
+     "body": "Iunu eventually discovers that the supposed monsters are the original humans and that the AI civilization's history was fabricated.\n\nThis revelation destroys her understanding of her identity and world.\n\nShe realizes Seny had discovered the truth before her and that she killed Seny without understanding who Seny really was or what she knew.\n\nThis second breakdown is quieter and more internal than the first. Iunu hides it rather than expressing it explosively.",
+     "order": 12,
+     "image": "",
+     "deleted": false
+    },
+    {
      "v": "0.2",
      "title": "The nest",
-     "body": "As supreme leader, Iunu reaches a nest and learns the monsters are humans.",
-     "order": 9,
+     "body": "Merged past personalities make Iunu powerful and merciless enough to get through the whole front army and reach the nests. Only a team goes with her.\n\nAttacking a nest, she discovers that the 'monsters' are humans and that her people's history was fabricated. She is the first to find this out.\n\nThis destroys her understanding of her identity and world and causes a major breakdown.\n\nShe learns that Seny discovered the truth before her, and what her own attack did to Seny.",
+     "order": 12,
+     "image": "",
+     "deleted": false
+    }
+   ]
+  },
+  {
+   "id": "13timeline",
+   "section": "timeline",
+   "history": [
+    {
+     "v": "0.1",
+     "title": "Later violent crisis",
+     "body": "At a later crucial point, Iunu exceeds her limits and destroys an entire section of the opposing army.\n\nThe act does not heal her. She screams and nearly loses herself.\n\nThe girl she saved earlier approaches, hugs her, calls her a hero, and pats her head. Others she helped arrive as well.\n\nTheir presence reminds her that her earlier kindness had real value. It helps her recover, though it does not erase her actions or their consequences.",
+     "order": 13,
+     "image": "",
+     "deleted": false
+    }
+   ]
+  },
+  {
+   "id": "14timeline",
+   "section": "timeline",
+   "history": [
+    {
+     "v": "0.1",
+     "title": "Toward the ending",
+     "body": "After Seny's death, Iunu may initially feel empty and pursue Earth partly because it was Seny's dream.\n\nA mad scientist may provide clues about the simulation and a fairy-tale-like hint about time travel.\n\nIunu gathers power and becomes a captain before entering a higher level by combining with a human. The exact mechanics and order of these events need further development.\n\nIunu attempts to use time travel to save Seny, but changes repeatedly lead to the same outcome. The intended theme is that events may vary but eventually reach the same result.\n\nNear the end, Iunu considers sacrificing herself, potentially because of guilt and an inability to forgive herself.\n\nShe encounters Seny before carrying out the sacrifice. Seny encourages her to live rather than die.\n\nThe current preferred direction is that Iunu and Seny may both survive or be recovered, but the ending is not finalized. Their reunion should not instantly restore their old relationship; both have changed and would need to rebuild trust.",
+     "order": 14,
+     "image": "",
+     "deleted": false
+    },
+    {
+     "v": "0.2",
+     "title": "Toward the ending",
+     "body": "After Seny's apparent death, Iunu may feel empty and pursue Earth partly because it was Seny's dream.\n\nA mad scientist may provide clues about the simulation and a fairy-tale-like hint about time travel.\n\nIunu gathers power, rises to leadership and reaches a higher level by combining with Seny. The order of these events needs development.\n\nIunu attempts to use time travel to save Seny, but changes repeatedly lead to the same outcome. The intended theme is that events may vary but eventually reach the same result.\n\nNear the end, Iunu considers sacrificing herself, potentially because of guilt and an inability to forgive herself.\n\nShe encounters Seny before carrying out the sacrifice. Seny encourages her to live rather than die.\n\nThe current preferred direction is that Iunu and Seny may both survive or be recovered, but the ending is not finalized. Their reunion should not instantly restore their old relationship; both have changed and would need to rebuild trust.",
+     "order": 14,
      "image": "",
      "deleted": false
     }
@@ -162,7 +280,15 @@
     {
      "v": "0.1",
      "title": "Premise",
-     "body": "Iunu lives in a civilization that believes it is humanity. Two sides believe Earth is theirs, but only one knows the truth.",
+     "body": "The story follows Iunu Heralis, a female artificial being living inside an artificial civilization that believes it is humanity.\n\nThe artificial civilization's history is fabricated from the history of the original human civilization. In its accepted history, humans fought monsters, travelled into space, and now live in a spaceship-based civilization.\n\nThe original humans still inhabit Earth. The artificial beings do not know that they are artificial or that the beings they call monsters are the original humans.\n\nThe AI civilization eventually reaches Earth and invades because it believes it is returning to its ancestral home. It does not knowingly believe it is invading another species' homeland.\n\nThe central conflict is built around two sides who sincerely believe Earth belongs to them, while only one side knows the truth.",
+     "order": 1,
+     "image": "",
+     "deleted": false
+    },
+    {
+     "v": "0.2",
+     "title": "Premise",
+     "body": "The story follows Iunu Heralis, a female being of a civilization that lives in a simulated, unstable world and believes it is humanity.\n\nHer people are not AI. Their plane comes from the Observers' creation, and the Aetheri shaped their world. They took the non-physical path that ancient humans took.\n\nThey are physically weaker than current humans, but use their non-physical existence to enchant their bodies and surpass them.\n\nTheir accepted history is rewritten from original human history: humans fought monsters, travelled into space and now live on spaceships. They do not know that the 'monsters' are humans.\n\nThey invade Earth believing they are returning home. Both sides believe Earth is theirs; only one knows the truth.",
      "order": 1,
      "image": "",
      "deleted": false
@@ -174,10 +300,98 @@
    "section": "story",
    "history": [
     {
-     "v": "0.2",
-     "title": "Glitches",
-     "body": "Iunu sees glitches in the simulated world and fears she has a deadly sickness.",
+     "v": "0.1",
+     "title": "Complementarity",
+     "body": "The AI have access to or an understanding of the non-physical domain but lack some forms of physical agency.\n\nHumans provide physical agency, while AI provide non-physical access and capabilities. Their synchronization or combination could overcome limitations and potentially surpass the Aetheri.\n\nThe swimming analogy used in discussion: knowing how to swim is not enough without the physical means to move through water.\n\nThe exact synchronization requirements, risks, compatibility, identity consequences, and limits remain undecided.",
      "order": 2,
+     "image": "",
+     "deleted": false
+    },
+    {
+     "v": "0.2",
+     "title": "Complementarity",
+     "body": "Iunu's people follow the non-physical path and are physically weak; current humans provide physical strength.\n\nCombining the two can surpass the limits of both and challenge the Aetheri. Iunu combines with Seny.\n\nThe swimming analogy used in discussion: knowing how to swim is not enough without the physical means to move through water.\n\nThe exact synchronization requirements, risks, compatibility, identity consequences, and limits remain undecided.",
+     "order": 2,
+     "image": "",
+     "deleted": false
+    }
+   ]
+  },
+  {
+   "id": "3story",
+   "section": "story",
+   "history": [
+    {
+     "v": "0.1",
+     "title": "Romance",
+     "body": "An earlier concept has Iunu's romantic partner being an original human.\n\nTheir identities are initially misunderstood, raising questions about whether relationships formed through fabricated memories are false.\n\nThe exact meeting, relationship development, and reveal are undecided.",
+     "order": 3,
+     "image": "",
+     "deleted": false
+    },
+    {
+     "v": "0.2",
+     "title": "Romance",
+     "body": "An earlier concept has Iunu's romantic partner being a current human.\n\nTheir identities are initially misunderstood, raising questions about whether relationships formed through fabricated memories are false.\n\nThe exact meeting, relationship development, and reveal are undecided.",
+     "order": 3,
+     "image": "",
+     "deleted": false
+    }
+   ]
+  },
+  {
+   "id": "4story",
+   "section": "story",
+   "history": [
+    {
+     "v": "0.1",
+     "title": "Themes",
+     "body": "Both humans and AI believe they are justified. The AI are not knowingly invading another species' home; they believe they are returning to their own.\n\nKindness is not inherently a mistake, even when a kind decision has unintended consequences.\n\nStrength does not require cruelty. Responsibility and redemption do not automatically mean victims owe forgiveness.\n\nThe story draws inspiration from Buddhist cosmology, Greek and Egyptian mythology, and other fictional cosmologies, while adapting rather than directly reproducing them.\n\nThe user's version of Iunu's balanced nature is a fictional adaptation, not a direct statement of Buddhist doctrine. Buddhist Middle Way should not be reduced to neutrality or having no desires.\n\nBuddhist rebirth does not teach an unchanging permanent soul in the same way some other traditions do. The story's recurring soul is a deliberate fictional adaptation.",
+     "order": 4,
+     "image": "",
+     "deleted": false
+    },
+    {
+     "v": "0.2",
+     "title": "Themes",
+     "body": "Both sides believe they are justified. The invaders believe they are returning home.\n\nKindness is not inherently a mistake, even when a kind decision has unintended consequences.\n\nStrength does not require cruelty. Responsibility and redemption do not automatically mean victims owe forgiveness.\n\nThe story draws inspiration from Buddhist cosmology, Greek and Egyptian mythology, and other fictional cosmologies, while adapting rather than directly reproducing them.\n\nThe user's version of Iunu's balanced nature is a fictional adaptation, not a direct statement of Buddhist doctrine. Buddhist Middle Way should not be reduced to neutrality or having no desires.\n\nBuddhist rebirth does not teach an unchanging permanent soul in the same way some other traditions do. The story's recurring soul is a deliberate fictional adaptation.",
+     "order": 4,
+     "image": "",
+     "deleted": false
+    }
+   ]
+  },
+  {
+   "id": "5story",
+   "section": "story",
+   "history": [
+    {
+     "v": "0.1",
+     "title": "Open questions",
+     "body": "How the AI physically reach Earth and how the invasion begins: deliberately undecided placeholder.\n\nHow the catastrophe's released energy forms the artificial plane, and the exact relationship between that plane and the space-time fractures.\n\nThe precise cause of the catastrophe and why the human–Observer exchange leads to it.\n\nThe Observers' internal government, the exact legal restrictions, and how their connection is restored.\n\nThe precise rules and costs of Observer trials and authorities.\n\nThe exact mechanics of Aetheri physical manifestation and the Earth's barrier.\n\nHow the artificial civilization's technology and society differ from original humanity beyond the fabricated history.\n\nThe exact mechanics and identity consequences of human–AI synchronization.\n\nHow Iunu's current incarnation relates to the integrated previous incarnations.\n\nThe teacher's motivation and full nature.\n\nWhether Iunu and Seny are ultimately recovered and what the final reunion looks like.",
+     "order": 5,
+     "image": "",
+     "deleted": false
+    },
+    {
+     "v": "0.2",
+     "title": "Open questions",
+     "body": "How the invaders reach Earth and how the invasion begins.\n\nThe cause of the catastrophe, and how the plane, the Observers' creation and the space-time fractures relate.\n\nWhether Iunu's people are human spirits with rewritten pasts (an earlier idea) or new beings.\n\nHow physical Seny exists in the simulation, and how she can use a non-physical power.\n\nObserver government, laws, trials and the costs of their powers.\n\nHow Iunu's people act physically on Earth, and how combining with a human works.\n\nHow the story is told to readers, since this document records what happens, not the telling order.\n\nHow the current Iunu relates to her integrated incarnations; the teacher's motive; the final reunion.\n\nWhat happens to human bodies in combat form when they die (moving to the Observer plane is one possibility).",
+     "order": 5,
+     "image": "",
+     "deleted": false
+    }
+   ]
+  },
+  {
+   "id": "6story",
+   "section": "story",
+   "history": [
+    {
+     "v": "0.2",
+     "title": "Suggestions (not confirmed)",
+     "body": "Give the sickness three stages: objects vanish and return; places and people look wrong; power bursts out and kills.\n\nTell the early story only through Iunu's view, hiding clues until the nest.\n\nLet Seny be the one thing that never glitches.",
+     "order": 6,
      "image": "",
      "deleted": false
     }
@@ -190,7 +404,15 @@
     {
      "v": "0.1",
      "title": "Iunu Heralis",
-     "body": "Cheerful, kind and content. Her name is intended to mean \"The Pillars\".",
+     "body": "Iunu Heralis is the female protagonist and an artificial being living inside the simulation. 'Iunu' is intended to mean 'The Pillars'.\n\nShe is cheerful, kind, extroverted, and makes friends easily. She likes sweets and genuinely helps people.\n\nShe is naturally content with almost anything. She has likes and dislikes but no single dominant preference or strong personal ambition.\n\nHer balanced disposition is connected to the fundamental nature of her soul. It is not simply a conscious decision to remain neutral or to choose a middle position in every situation.\n\nHer kindness is not intended to be portrayed as inherently mistaken. She is genuinely loved by people she has helped.\n\nHer best friend's dream is to live on Earth. Because Iunu has no strong destination of her own, she adopts that dream as something they can pursue together.\n\nIunu's intense grief, hatred, and cruelty later represent a temporary deviation from her fundamental disposition, not proof that her original kindness was false.\n\nIunu has previous incarnations across earlier cycles. They are not separate souls or unrelated personalities: they are Iunu, sharing the same fundamental/core personality but shaped by different circumstances and experiences.\n\nDifferent lives can express the same underlying nature differently. For example, the current Iunu has leaders and seniors around her, so she does not seek leadership. A previous incarnation had nobody to take responsibility and therefore became a strict, disciplined leader.\n\nWhen Iunu's soul enters the world at birth, the mysterious teacher intervenes. He removes certain safeguards or restrictions and creates a small opening between the layers of her soul, connecting her current incarnation to her previous lives.\n\nThe opening allows previous incarnations to influence her gradually. The teacher did not create the previous incarnations; they were already parts of the same recurring soul.\n\nThe awakening begins through déjà vu and dreams about events from previous lives. Dreams may reveal true history, including Aetheri attacks, but Iunu initially interprets unfamiliar images as bad dreams.\n\nPrevious incarnations can unconsciously influence her behaviour. For example, she may unexpectedly take charge of a crowd despite not normally seeking leadership.\n\nAt a stronger stage, an old incarnation can temporarily take control of her body. During this, the current Iunu is asleep and has no memory of what happened after she wakes.\n\nIn the final arc, through extreme pain, Iunu combines her previous incarnations. This fills gaps in her current life with their experiences, lessons, skills, perspectives, and traits. She becomes a being who has lived through approximately a thousand years of experience.\n\nThe exact balance between the current Iunu and the integrated incarnations—whether current Iunu remains the foundation or all versions contribute equally—is not yet decided.",
+     "order": 1,
+     "image": "",
+     "deleted": false
+    },
+    {
+     "v": "0.2",
+     "title": "Iunu Heralis",
+     "body": "Iunu Heralis is the female protagonist, born inside the simulated world. 'Iunu' is intended to mean 'The Pillars'.\n\nShe is cheerful, kind, extroverted, and makes friends easily. She likes sweets and genuinely helps people.\n\nShe is naturally content with almost anything. She has likes and dislikes but no single dominant preference or strong personal ambition.\n\nHer balanced disposition is connected to the fundamental nature of her soul. It is not simply a conscious decision to remain neutral or to choose a middle position in every situation.\n\nHer kindness is not intended to be portrayed as inherently mistaken. She is genuinely loved by people she has helped.\n\nHer best friend's dream is to live on Earth. Because Iunu has no strong destination of her own, she adopts that dream as something they can pursue together.\n\nIunu's intense grief, hatred, and cruelty later represent a temporary deviation from her fundamental disposition, not proof that her original kindness was false.\n\nIunu has previous incarnations across earlier cycles. They are not separate souls or unrelated personalities: they are Iunu, sharing the same fundamental/core personality but shaped by different circumstances and experiences.\n\nDifferent lives can express the same underlying nature differently. For example, the current Iunu has leaders and seniors around her, so she does not seek leadership. A previous incarnation had nobody to take responsibility and therefore became a strict, disciplined leader.\n\nWhen Iunu's soul enters the world at birth, the mysterious teacher intervenes. He removes certain safeguards or restrictions and creates a small opening between the layers of her soul, connecting her current incarnation to her previous lives.\n\nThe opening allows previous incarnations to influence her gradually. The teacher did not create the previous incarnations; they were already parts of the same recurring soul.\n\nThe awakening begins through déjà vu and dreams about events from previous lives. Dreams may reveal true history, including Aetheri attacks, but Iunu initially interprets unfamiliar images as bad dreams.\n\nPrevious incarnations can unconsciously influence her behaviour. For example, she may unexpectedly take charge of a crowd despite not normally seeking leadership.\n\nAt a stronger stage, an old incarnation can temporarily take control of her body. During this, the current Iunu is asleep and has no memory of what happened after she wakes.\n\nIn the final arc, through extreme pain, Iunu combines her previous incarnations. This fills gaps in her current life with their experiences, lessons, skills, perspectives, and traits. She becomes a being who has lived through approximately a thousand years of experience.\n\nThe exact balance between the current Iunu and the integrated incarnations—whether current Iunu remains the foundation or all versions contribute equally—is not yet decided.\n\nBecause of her spirit, some barriers malfunction around Iunu. The world glitches and she sometimes sees what is real.",
      "order": 1,
      "image": "",
      "deleted": false
@@ -204,7 +426,7 @@
     {
      "v": "0.1",
      "title": "Senti Cerika (Seny)",
-     "body": "Iunu's best friend, who dreams of living on Earth.",
+     "body": "Senti Cerika, called Seny, is Iunu's best friend and a major influence on her life.\n\nSeny has a clear dream of living on Earth. Iunu adopts this dream as their shared destination.\n\nSeny's death is the major trigger for Iunu's first severe breakdown.\n\nThe exact circumstances of Seny's death and later recovery remain part of the developing plot.",
      "order": 2,
      "image": "",
      "deleted": false
@@ -212,7 +434,7 @@
     {
      "v": "0.2",
      "title": "Senti Cerika (Seny)",
-     "body": "Iunu's best friend. A current human raised among Iunu's people, weak in their power but hard-working.",
+     "body": "Senti Cerika, called Seny, is Iunu's best friend and a major influence on her life. Her dream is to live on Earth, and Iunu adopts it.\n\nSeny is originally a current human who was separated from her nest, found, and raised among Iunu's people.\n\nShe is weak in their enchanting power. She is a hard worker who tries to keep up with her best friend.\n\nShe later learns the truth about herself, possibly through finding her parents on the battlefield.\n\nHer parents are soldiers. They recognise her by a paired gift from childhood: she has one half and they have the other.",
      "order": 2,
      "image": "",
      "deleted": false
@@ -226,7 +448,7 @@
     {
      "v": "0.1",
      "title": "Sesha Linesha",
-     "body": "A timid friend whom Iunu and Seny protect.",
+     "body": "Sesha Linesha is the third friend. She is timid and has been bullied; Iunu and Seny protect her.\n\nShe is usually with the two friends. During a battle, she smiles in front of Iunu and is suddenly killed.\n\nHer death shocks Iunu so deeply that she initially cannot cry.\n\nShe should have her own personality, interests, abilities, and small hopes rather than existing only as a device to traumatize Iunu.",
      "order": 3,
      "image": "",
      "deleted": false
@@ -239,9 +461,31 @@
    "history": [
     {
      "v": "0.1",
-     "title": "The teacher",
-     "body": "A mysterious, omniscient being who opened a path to Iunu's past lives.",
+     "title": "The little girl",
+     "body": "Iunu saves a little girl and helps people early in the story.\n\nLater, the girl is taken hostage by humans.\n\nDuring Iunu's later violent breakdown, the girl approaches, hugs her, calls her a hero, and gently pats her head. Other people Iunu previously helped also arrive.\n\nThe moment reminds Iunu that her kindness mattered and helps her begin to recover.",
      "order": 4,
+     "image": "",
+     "deleted": false
+    },
+    {
+     "v": "0.2",
+     "title": "The little girl",
+     "body": "Iunu saves a little girl and helps people early in the story.\n\nLater, the girl is taken hostage by humans.\n\nDuring Iunu's later violent breakdown, the girl approaches, hugs her, calls her a hero, and gently pats her head. Other people Iunu previously helped also arrive.\n\nThe moment reminds Iunu that her kindness mattered and helps her begin to recover.\n\nBy the time of Iunu's later crisis, the girl has grown up to be a soldier, which explains why she is there.",
+     "order": 4,
+     "image": "",
+     "deleted": false
+    }
+   ]
+  },
+  {
+   "id": "5characters",
+   "section": "characters",
+   "history": [
+    {
+     "v": "0.1",
+     "title": "The teacher",
+     "body": "The teacher is a mysterious, genuinely omniscient, creator-like being whose true nature and source of power are beyond ordinary understanding.\n\nHe is not the literal writer of the story and is not established as its narrator.\n\nDespite his creator-like status, he cannot fundamentally change souls, create souls and make them be born into a world, or prevent their birth.\n\nHe used almost all his power to make the small opening in Iunu's soul that connects her current incarnation to her previous lives.\n\nBecause this intervention consumed nearly all his power, he is stranded on Earth and cannot return to where he came from.\n\nHis exact motivation for intervening, his relationship to the System, and the full nature of his limitations remain unknown.",
+     "order": 5,
      "image": "",
      "deleted": false
     }
@@ -254,7 +498,7 @@
     {
      "v": "0.1",
      "title": "Earth",
-     "body": "The home of the original humans.",
+     "body": "The original humans are biological beings. Their strength comes from technological development and potential rather than being inherently divine or supernatural.\n\nThe AI civilization eventually develops to the point where it invades Earth.\n\nThe AI believe they are humans returning to their ancestral home. They are acting on their fabricated history, not knowingly invading another species' homeland.\n\nThe invasion causes enormous destruction. Human technology is advanced, but it is nowhere near the AI civilization's level.\n\nThe war continues for years. Not every part of Earth is a battlefield; civilians living away from front lines can continue relatively ordinary lives, although the war may still affect them indirectly.\n\nTo make the conflict less one-sided, the Observers appear before humans, who do not know who they are, and offer powers through trials.\n\nThe exact method by which the AI reach or enter Earth is intentionally a placeholder and has not yet been decided.",
      "order": 1,
      "image": "",
      "deleted": false
@@ -262,7 +506,7 @@
     {
      "v": "0.2",
      "title": "Earth",
-     "body": "Left in ruins. Humans live in massive nests and only soldiers go outside.",
+     "body": "Current humans are biological. Their strength comes from their bodies and technological development.\n\nIunu's civilization eventually invades Earth.\n\nThe invaders believe they are humans returning to their ancestral home.\n\nThe Aetheri's destruction and the war have left Earth in ruins. Human technology is advanced but far behind the invaders' power.\n\nThe war continues for years. Humans live in massive nests; only soldiers go outside.\n\nObserver powers change humans' appearance when they fight, so the invaders see non-human forms.\n\nThe exact method by which the invaders reach Earth is still undecided.",
      "order": 1,
      "image": "",
      "deleted": false
@@ -276,7 +520,15 @@
     {
      "v": "0.1",
      "title": "The artificial plane",
-     "body": "A tiny, unstable universe created by the catastrophe.",
+     "body": "The exchange and relationship lead to a catastrophic event and enormous destruction.\n\nThe catastrophe releases a huge amount of energy. That energy takes shape as a false or artificial plane: a tiny, unstable universe within the human realm, neither fully physical nor fully non-physical, but closer to the non-physical side.\n\nThe Observers cannot perceive this artificial plane, while the Aetheri can.\n\nThe catastrophe also creates fractures or holes in space and time and severs the connection between the physical realm and the Observers.\n\nMost of the people capable of preserving and using humanity's advanced mental knowledge are lost. The knowledge is therefore no longer meaningfully preserved or usable by the surviving civilization.",
+     "order": 2,
+     "image": "",
+     "deleted": false
+    },
+    {
+     "v": "0.2",
+     "title": "The artificial plane",
+     "body": "The exchange and relationship lead to a catastrophic event and enormous destruction.\n\nThe catastrophe releases a huge amount of energy. That energy takes shape as a false or artificial plane: a tiny, unstable universe within the human realm, neither fully physical nor fully non-physical, but closer to the non-physical side.\n\nThe Observers cannot see the realm of Iunu's people, while the Aetheri can.\n\nThe catastrophe also creates fractures or holes in space and time and severs the connection between the physical realm and the Observers.\n\nMost of the people capable of preserving and using humanity's advanced mental knowledge are lost. The knowledge is therefore no longer meaningfully preserved or usable by the surviving civilization.\n\nThe destruction causes part of the human realm to break into that realm.",
      "order": 2,
      "image": "",
      "deleted": false
@@ -290,8 +542,38 @@
     {
      "v": "0.1",
      "title": "The accepted history",
-     "body": "Humans fought monsters, travelled into space and now live on spaceships.",
+     "body": "The Aetheri discover the catastrophe-created artificial plane. It is small, unstable, and has limited space.\n\nThey accelerate the development of life and civilization inside it, following a path resembling Earth's history.\n\nThey construct a fabricated history based on the original human past, but change its final part: the artificial civilization believes humans fought monsters, eventually travelled into space, and now live aboard spaceships.\n\nThe artificial beings believe this history and do not know they are artificial. They identify the original humans as monsters.",
      "order": 1,
+     "image": "",
+     "deleted": false
+    },
+    {
+     "v": "0.2",
+     "title": "The accepted history",
+     "body": "The Aetheri discover the catastrophe-created artificial plane. It is small, unstable, and has limited space.\n\nThey shape that world and accelerate life and civilization inside it, following a path resembling Earth's history.\n\nThey construct a fabricated history based on the original human past, but change its final part: the simulated civilization believes humans fought monsters, eventually travelled into space, and now live aboard spaceships.\n\nThe people believe this history and identify the current humans as monsters. Old memories still lie beneath the rewritten past.",
+     "order": 1,
+     "image": "",
+     "deleted": false
+    }
+   ]
+  },
+  {
+   "id": "2history",
+   "section": "history",
+   "history": [
+    {
+     "v": "0.1",
+     "title": "Current humanity",
+     "body": "The original humans are biological beings. Their strength comes from technological development and potential rather than being inherently divine or supernatural.\n\nThe AI civilization eventually develops to the point where it invades Earth.\n\nThe AI believe they are humans returning to their ancestral home. They are acting on their fabricated history, not knowingly invading another species' homeland.\n\nThe invasion causes enormous destruction. Human technology is advanced, but it is nowhere near the AI civilization's level.\n\nThe war continues for years. Not every part of Earth is a battlefield; civilians living away from front lines can continue relatively ordinary lives, although the war may still affect them indirectly.\n\nTo make the conflict less one-sided, the Observers appear before humans, who do not know who they are, and offer powers through trials.\n\nThe exact method by which the AI reach or enter Earth is intentionally a placeholder and has not yet been decided.",
+     "order": 2,
+     "image": "",
+     "deleted": false
+    },
+    {
+     "v": "0.2",
+     "title": "Current humanity",
+     "body": "Current humans are biological. Their strength comes from their bodies and technological development.\n\nIunu's civilization eventually invades Earth.\n\nThe invaders believe they are humans returning to their ancestral home.\n\nThe Aetheri's destruction and the war have left Earth in ruins. Human technology is advanced but far behind the invaders' power.\n\nThe war continues for years. Humans live in massive nests; only soldiers go outside.\n\nObserver powers change humans' appearance when they fight, so the invaders see non-human forms.\n\nThe exact method by which the invaders reach Earth is still undecided.",
+     "order": 2,
      "image": "",
      "deleted": false
     }
@@ -304,7 +586,7 @@
     {
      "v": "0.1",
      "title": "The System",
-     "body": "Creates, destroys and recreates worlds. It is not a moral judge.",
+     "body": "A natural System is responsible for creating, destroying, and recreating worlds. It is distinct from the Aetheri and the Observers.\n\nThe System is not established as a moral judge or an active peacekeeper. Its precise consciousness, narrative role, and relationship to the cycles remain undecided.\n\nWorlds undergo cycles of creation and destruction. Souls recur across cycles in some form, and experiences shape or become embedded in them.\n\nThe exact mechanics of soul continuity, what carries between cycles, and how temporary emotions relate to a soul's enduring nature still need clarification.",
      "order": 1,
      "image": "",
      "deleted": false
@@ -318,7 +600,15 @@
     {
      "v": "0.1",
      "title": "Aetheri",
-     "body": "Non-physical beings on the plane above the physical one.",
+     "body": "The Aetheri are non-physical beings who exist on the plane immediately above the physical plane.\n\nThey believe they were first to exist and regard themselves as superior. Their belief is partly inspired by cosmological stories in which a being appears first after a world-cycle and mistakes that sequence for being the creator.\n\nThey can observe the physical human realm. Before the catastrophe, they cannot perceive the Observers at all; the Observers are effectively hidden from them, like something behind glass.\n\nThe Aetheri fear that humanity's technological development may eventually allow humans to surpass them.\n\nThey exploit a catastrophe-created artificial plane and accelerate the development of an artificial civilization inside it, intending to prevent or control humanity's future development.\n\nDuring the ancient attack on Earth, Aetheri temporarily manifest their actual forms in the physical realm as enormous energy-like beings and manipulate natural disasters. They are not merely remote-controlled bodies or projections.\n\nTheir access to the physical realm is restricted after the Observers intervene and establish a barrier. Exact mechanics of their limitations remain to be developed.",
+     "order": 2,
+     "image": "",
+     "deleted": false
+    },
+    {
+     "v": "0.2",
+     "title": "Aetheri",
+     "body": "The Aetheri are non-physical beings who exist on the plane immediately above the physical plane.\n\nThey believe they were first to exist and regard themselves as superior. Their belief is partly inspired by cosmological stories in which a being appears first after a world-cycle and mistakes that sequence for being the creator.\n\nThey can observe the physical human realm. Before the catastrophe, they cannot perceive the Observers at all; the Observers are effectively hidden from them, like something behind glass.\n\nThe Aetheri fear that humanity's technological development may eventually allow humans to surpass them.\n\nThey shape the world inside the catastrophe-created plane and accelerate the development of a civilization there, intending to prevent or control humanity's future development.\n\nDuring the ancient attack on Earth, Aetheri temporarily manifest their actual forms in the physical realm as enormous energy-like beings and manipulate natural disasters. They are not merely remote-controlled bodies or projections.\n\nTheir access to the physical realm is restricted after the Observers intervene and establish a barrier. Exact mechanics of their limitations remain to be developed.\n\nThey are not simply villains: they do what they believe is best for their race. They have more to do after the two sides' powers are combined.",
      "order": 2,
      "image": "",
      "deleted": false
@@ -332,7 +622,15 @@
     {
      "v": "0.1",
      "title": "Observers",
-     "body": "Beings between the physical and non-physical who keep a balance of power.",
+     "body": "The Observers are a separate race from the Aetheri and the System. They exist in planes between the physical and non-physical domains.\n\nThe Aetheri cannot perceive the Observers' realm. After the catastrophe and restoration of the connection, the Aetheri can detect the Observers' presence only as energy. They cannot see their actual forms or distinguish individual Observers.\n\nThe Observers have extraordinary potential and can lend humans powers or authorities. Their governing principle is maintaining a balance of power, not simply protecting one side or destroying the other.\n\nTheir laws initially restrict direct interference with lower-level beings. The exact government structure and process behind these restrictions remain undecided.\n\nAfter the catastrophe, the Observers restore their connection to the physical realm but cannot heal the space-time fractures. As an apology, they establish a barrier around Earth to prevent direct Aetheri interference.\n\nHumans later receive powers through trials offered by the Observers. The exact nature, costs, and mechanics of these powers remain unresolved.\n\nA possible death-related consequence has been considered: empowered humans' bodies and souls may transfer to the Observer plane after death. Its precise rules are not finalized.",
+     "order": 3,
+     "image": "",
+     "deleted": false
+    },
+    {
+     "v": "0.2",
+     "title": "Observers",
+     "body": "The Observers are a separate race from the Aetheri and the System. They exist in planes between the physical and non-physical domains.\n\nThe Aetheri cannot perceive the Observers' realm. After the catastrophe and restoration of the connection, the Aetheri can detect the Observers' presence only as energy. They cannot see their actual forms or distinguish individual Observers.\n\nThe Observers have extraordinary potential and can lend humans powers or authorities. Their governing principle is maintaining a balance of power, not simply protecting one side or destroying the other.\n\nTheir laws initially restrict direct interference with lower-level beings. The exact government structure and process behind these restrictions remain undecided.\n\nAfter the catastrophe, the Observers restore their connection to the physical realm but cannot heal the space-time fractures. As an apology, they establish a barrier around Earth to prevent direct Aetheri interference.\n\nHumans later receive powers through trials offered by the Observers. The exact nature, costs, and mechanics of these powers remain unresolved.\n\nA possible death-related consequence has been considered: empowered humans' bodies and souls may transfer to the Observer plane after death. Its precise rules are not finalized.\n\nThe Observers see Iunu's people first, judge them superior to humans, and give humans powers before the invaders reach Earth.\n\nThey do not decide the war directly (for example by destroying one side). They only make the fight fair.",
      "order": 3,
      "image": "",
      "deleted": false

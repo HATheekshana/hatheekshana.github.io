@@ -30,12 +30,15 @@ dialog{background:var(--bg);color:var(--ink);border:1px solid var(--a);width:min
 #load{position:fixed;inset:0;z-index:9;background:var(--bg);display:grid;place-content:center;text-align:center;transition:opacity .6s,visibility .6s}
 #load.done{opacity:0;visibility:hidden}#pct{font-size:90px;color:var(--a)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+#gwrap .bar{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}#layers button[aria-pressed=false]{opacity:.35}
+#graph{display:block;width:100%;height:65vh;background:#0e0b1c;border:1px solid var(--line);touch-action:none;cursor:grab}#info{padding:14px 0;white-space:pre-wrap}
+article{cursor:pointer}dialog{max-height:85vh;padding:24px}#info{max-height:40vh;overflow:auto}
 </style>
 <div id="load"><div id="pct">0%</div><div id="msg">Gathering memories…</div></div>
 <canvas id="bg" aria-hidden="true"></canvas>
 <header id="top"><span id="brand"></span><nav id="nav"></nav></header>
 <section class="hero"><h1 id="title">Untitled Story</h1><p>Two peoples. One Earth. Only one knows the truth.</p><a class="go" href="#main">Enter the archive</a></section>
-<main id="main"><h2 id="head"></h2><div id="tools"></div><div id="list"></div></main><dialog id="dlg"></dialog>
+<main id="main"><h2 id="head"></h2><div id="tools"></div><div id="list"></div><div id="gwrap" hidden><div class="bar"><input id="q" placeholder="Search the graph" aria-label="Search the graph"><span id="layers"></span></div><canvas id="graph" aria-label="Relationship graph"></canvas><div id="info">Click a node to see its links. Drag to pan, scroll to zoom.</div></div></main><dialog id="dlg"></dialog>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 let n=0;const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -80,7 +83,7 @@ window.ready=()=>{clearInterval(tick);pct.textContent='100%';setTimeout(()=>load
 })();
 </script>
 <script>
-const SECTIONS={timeline:'Timeline',story:'Story',characters:'Characters',places:'Places',history:'History notes',mythology:'Mythology notes'};
+const SECTIONS={timeline:'Timeline',story:'Story',characters:'Characters',places:'Places',history:'History notes',mythology:'Mythology notes',graph:'Graph'};
 const $=id=>document.getElementById(id);
 const el=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids.filter(Boolean));return n};
 const cmp=(a,b)=>a.localeCompare(b,undefined,{numeric:true});
@@ -119,7 +122,7 @@ function render(){
   if(from&&cmp(from,to)>0)[from,to]=[to,from];
   $('tools').replaceChildren(
     select('Compare from',from,'no comparison',v=>from=v),select('to patch',to,null,v=>to=v),
-    ...(admin?[el('button',{textContent:'Add entry',onclick:()=>edit()}),el('button',{textContent:'New patch',onclick:newPatch}),el('button',{textContent:'Rename story',onclick:rename})]:[]));
+    ...(admin&&sec!=='graph'?[el('button',{textContent:'Add entry',onclick:()=>edit()}),el('button',{textContent:'New patch',onclick:newPatch}),el('button',{textContent:'Rename story',onclick:rename})]:[]));
   const items=data.entries.filter(e=>e.section===sec).map(e=>({e,old:from?snap(e,from):null,s:snap(e,to)}))
     .filter(({old,s})=>from?JSON.stringify(old&&[old.title,old.body,old.order,old.image])!==JSON.stringify(s&&[s.title,s.body,s.order,s.image]):s)
     .sort((a,b)=>((a.s||a.old).order||0)-((b.s||b.old).order||0));
@@ -127,13 +130,17 @@ function render(){
   $('head').textContent=SECTIONS[sec];$('brand').textContent=data.title;
   $('list').replaceChildren(...items.map(({e,old,s})=>{
     const c=s||old,state=!from?'':!old?'Added':!s?'Removed':'Changed';
-    return el('article',{},picture(c),el('h2',{textContent:c.title}),
+    return el('article',{onclick:ev=>{if(!ev.target.closest('button'))details(c)}},picture(c),el('h2',{textContent:c.title}),
       state&&el('div',{className:'tag',textContent:state+(old&&s&&old.title!==s.title?', was "'+old.title+'"':'')+(old&&s&&old.image!==s.image?', new image':'')+(old&&s&&old.order!==s.order?', moved':'')}),
-      from?diff(old?.body||'',s?.body||''):el('p',{textContent:c.body}),
+      from?diff(old?.body||'',s?.body||''):el('p',{textContent:c.body.split('\n')[0]}),el('button',{textContent:'All details',onclick:()=>details(c)}),
       admin&&s&&el('button',{textContent:'Edit',onclick:()=>edit(e)}));
   }));
-  if(!items.length)$('list').append(el('p',{textContent:from?'No changes in this section between these patches.':'Nothing here yet.'}));
+  $('gwrap').hidden=sec!=='graph';$('tools').hidden=sec==='graph';
+  if(sec==='graph')drawGraph();
+  else if(!items.length)$('list').append(el('p',{textContent:from?'No changes in this section between these patches.':'Nothing here yet.'}));
 }
+
+function details(c){const d=$('dlg');d.replaceChildren(el('h2',{textContent:c.title}),picture(c)||'',el('p',{textContent:c.body}),el('button',{textContent:'Close',onclick:()=>d.close()}));d.showModal();d.scrollTop=0}
 
 function form(heading,fields,onSave){
   const d=$('dlg'),err=el('p',{className:'tag'});
@@ -207,4 +214,40 @@ function edit(e){
     render();window.ready();
   }catch{window.ready();$('title').textContent='Could not load data.json. Serve this folder over HTTP or GitHub Pages.'}
 })();
-</script></html>
+</script>
+<script>
+const COL={timeline:'#c9d1e8',story:'#f6a25f',characters:'#6fb4ff',places:'#6fe0a6',history:'#e6d27a',mythology:'#b59cff'};
+let N=[],L=[],view={x:0,y:0,k:1},pick=null,off=new Set(),drag=null;
+const cv=$('graph'),cx=cv.getContext('2d');
+function drawGraph(){
+  N=data.entries.map(e=>({e,s:snap(e,to)})).filter(o=>o.s&&!off.has(o.e.section)).map((o,i)=>({id:o.e.id,sec:o.e.section,title:o.s.title,body:o.s.body,x:Math.cos(i*2.4)*(20+i*6),y:Math.sin(i*2.4)*(20+i*6)}));
+  const names=n=>[n.title,...(n.sec==='characters'?[n.title.split(' ')[0],(n.title.match(/\((.+)\)/)||[])[1]]:[])].filter(x=>x&&x.length>3&&x!=='The');
+  const has=(a,b)=>names(b).some(w=>a.body.toLowerCase().includes(w.toLowerCase()));
+  L=[];N.forEach((a,i)=>N.slice(i+1).forEach(b=>{if(has(a,b)||has(b,a))L.push([a,b])}));
+  for(let it=0;it<300;it++){
+    N.forEach((a,i)=>N.slice(i+1).forEach(b=>{const dx=a.x-b.x,dy=a.y-b.y,d=dx*dx+dy*dy+1,f=Math.min(1800/d,2);a.x+=dx*f/10;a.y+=dy*f/10;b.x-=dx*f/10;b.y-=dy*f/10}));
+    L.forEach(([a,b])=>{const dx=b.x-a.x,dy=b.y-a.y,f=.008;a.x+=dx*f;a.y+=dy*f;b.x-=dx*f;b.y-=dy*f});
+    N.forEach(n=>{n.x*=.99;n.y*=.99});
+  }
+  $('layers').replaceChildren(...Object.keys(COL).map(k=>{const b=el('button',{textContent:SECTIONS[k],onclick:()=>{off.has(k)?off.delete(k):off.add(k);drawGraph()}});b.style.color=COL[k];b.setAttribute('aria-pressed',!off.has(k));return b}));
+  pick=N.find(n=>n.id===pick?.id)||null;paint();
+}
+function paint(){
+  const w=cv.clientWidth,h=cv.clientHeight,d=devicePixelRatio;cv.width=w*d;cv.height=h*d;cx.setTransform(d,0,0,d,0,0);
+  const X=n=>w/2+view.x+n.x*view.k,Y=n=>h/2+view.y+n.y*view.k,q=$('q').value.trim().toLowerCase();
+  const near=new Set([pick]);L.forEach(([a,b])=>{if(a===pick)near.add(b);if(b===pick)near.add(a)});
+  L.forEach(([a,b])=>{const on=a===pick||b===pick;cx.strokeStyle=on?'#f6c177':pick?'#ffffff10':'#ffffff30';cx.beginPath();cx.moveTo(X(a),Y(a));cx.lineTo(X(b),Y(b));cx.stroke()});
+  cx.font='13px sans-serif';cx.textAlign='center';
+  N.forEach(n=>{cx.globalAlpha=(q?n.title.toLowerCase().includes(q):!pick||near.has(n))?1:.15;cx.fillStyle=COL[n.sec];cx.beginPath();cx.arc(X(n),Y(n),n===pick?9:5,0,7);cx.fill();cx.fillStyle='#ffeccb';cx.fillText(n.title,X(n),Y(n)+20)});
+  cx.globalAlpha=1;
+}
+cv.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,moved:false};cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>3)drag.moved=true;if(drag.moved){view.x+=dx;view.y+=dy;drag.x=e.clientX;drag.y=e.clientY;paint()}};
+cv.onpointerup=e=>{if(drag&&!drag.moved){const r=cv.getBoundingClientRect(),x=e.clientX-r.left-r.width/2-view.x,y=e.clientY-r.top-r.height/2-view.y;
+  pick=N.find(n=>Math.hypot(n.x*view.k-x,n.y*view.k-y)<14)||null;
+  $('info').textContent=pick?pick.title+'\n'+pick.body:'Click a node to see its links.';paint()}drag=null};
+cv.onpointercancel=()=>drag=null;
+cv.addEventListener('wheel',e=>{e.preventDefault();view.k=Math.min(3,Math.max(.3,view.k*(e.deltaY<0?1.12:.89)));paint()},{passive:false});
+$('q').oninput=paint;addEventListener('resize',()=>{if(sec==='graph')paint()});
+</script>
+</html>
