@@ -40,6 +40,20 @@ article h2,dialog h2{font:700 22px/1.35 Inter,system-ui,sans-serif;font-style:no
 #info .x{margin-left:auto}#info button{border-radius:8px}#info .open{width:100%;background:var(--a);color:var(--bg);font-weight:600;margin-bottom:8px}
 #info summary{cursor:pointer;font-weight:600;margin-top:12px}#info .link{display:flex;justify-content:space-between;width:100%;background:none;border:0;padding:3px 8px}
 #tip{position:absolute;pointer-events:none;max-width:260px;padding:10px 12px;background:#17132cf7;border:1px solid var(--line);border-radius:10px;font-size:13px}
+body{overflow-x:hidden;overflow-wrap:anywhere}
+@media(max-width:700px){
+html{scroll-padding-top:96px}
+#top{padding:8px 12px;gap:2px;background:#16122bf5}#brand{width:100%;font-size:20px}
+nav{width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav button{white-space:nowrap;padding:8px 10px}
+.hero{height:100svh;padding-bottom:12vh}.hero h1{font-size:clamp(40px,15vw,72px);overflow-wrap:normal}
+main{padding:100px 14px 40px}#head{font-size:36px}
+article{padding:20px 16px}.grid{grid-template-columns:1fr}
+.tl{padding-left:20px;margin-left:4px}.tl article::before{left:-21px}
+button,select,input{min-height:42px}input,select,textarea{font-size:16px}
+dialog{width:94vw;padding:16px}
+#graph{height:70svh}#q{width:100%}
+#info{left:6px;right:6px;bottom:6px;width:auto;max-height:36svh}#tip{display:none}
+}
 </style>
 <div id="load"><div id="pct">0%</div><div id="msg">Gathering memories…</div></div>
 <canvas id="bg" aria-hidden="true"></canvas>
@@ -264,7 +278,7 @@ function pickNode(n){
   }
   paint();
 }
-function center(){if(!pick)return;view.x=-pick.x*view.k-(cv.clientWidth>700?180:0);view.y=-pick.y*view.k;paint()}
+function center(){if(!pick)return;view.x=-pick.x*view.k-(cv.clientWidth>700?180:0);view.y=-pick.y*view.k-(cv.clientWidth>700?0:cv.clientHeight/4);paint()}
 const hit=e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left-r.width/2-view.x,y=e.clientY-r.top-r.height/2-view.y;return N.find(n=>Math.hypot(n.x*view.k-x,n.y*view.k-y)<14)||null};
 cv.onpointerdown=e=>{if(e.button)return;drag={x:e.clientX,y:e.clientY,moved:false};cv.setPointerCapture(e.pointerId)};
 cv.onpointermove=e=>{const t=$('tip');
@@ -275,6 +289,14 @@ cv.onpointerup=e=>{if(drag&&!drag.moved)pickNode(hit(e));drag=null};
 cv.onpointerleave=()=>$('tip').hidden=true;
 cv.oncontextmenu=e=>{e.preventDefault();const n=hit(e);if(n){pickNode(n);iso=true;pickNode(n)}};
 cv.onpointercancel=()=>drag=null;
+const touches=new Map();let gap=0;
+if(innerWidth<700)view.k=.55;
+const lift=e=>{touches.delete(e.pointerId);gap=0};
+cv.addEventListener('pointerdown',e=>{touches.set(e.pointerId,e);if(touches.size>1)drag=null});
+cv.addEventListener('pointermove',e=>{if(!touches.has(e.pointerId))return;touches.set(e.pointerId,e);if(touches.size!==2)return;
+  const [a,b]=[...touches.values()],d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
+  if(gap){view.k=Math.min(3,Math.max(.2,view.k*d/gap));paint()}gap=d});
+cv.addEventListener('pointerup',lift);cv.addEventListener('pointercancel',lift);
 cv.addEventListener('wheel',e=>{e.preventDefault();view.k=Math.min(3,Math.max(.3,view.k*(e.deltaY<0?1.12:.89)));paint()},{passive:false});
 $('q').oninput=paint;addEventListener('resize',()=>{if(sec==='graph')paint()});
 </script>
